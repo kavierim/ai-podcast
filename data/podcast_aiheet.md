@@ -452,3 +452,12 @@ Jokainen jakso lisää tänne päivämäärän ja yhden rivin per juttu. Ennen a
 - Yhdysvaltain kauppaministeriö: 47 yritystä vientirajoituslistalle, Megaspeed Indonesia, Lutnickin senaattikuuleminen (Axios)
 - WAICO:n ensimmäinen neuvoston täysistunto Shanghaissa, 38 jäsentä, puheenjohtaja Ma Zhaoxu (N Globe)
 - FAA-lennonjohtaja Michael Rejent: SMART-tekoälyjärjestelmän hätiköity käyttöönotto, Bryan Bedford ajaa tekoälyä lennonjohtoon (TechCrunch / NYT)
+## 2026-12-20 (iltapäivä)
+- chonk.cpp: llama.cpp-lisäosa ajoi Mistral 5 Nano (95B) -mallin 107,9 tok/s yhdellä RTX 3090 -kortilla, Andy Li, Show HN / MACCUS
+- Muisti- ja neuroverkkohybridi seuraavan tokenin ennustamiseen 0,76 ms:ssa yhdellä CPU-ytimellä (48 mJ, 33,3 %), Antal van den Bosch, arXiv
+- AFTD-tiedeagentti: 10 754 Lean 4 -lausetta, 69 avointa ongelmaa ratkaistu, 7 paperiväitettä kumottu, Xinrun Wang ym., Hugging Face / arXiv
+- MITNC-1.0-protestilisenssi ("MIT + No Claude") sulkee Anthropicin pois käyttöoikeuksista, The Shop, GitHub / MLQ.ai – päivitys 20.12. Anthropicin tutkimusrajoitusjuttuun
+- Kasvokuvasta varhaisen kuolemanriskin ennustava malli: +34 % vs EWS, matalan riskin ryhmästä >13x riski, Morten Scheibye-Knudsen ja Indra Heckenbach (Kööpenhaminan yliopisto), Nature Communications / ScienceDaily
+- Peptide Predictor -tekoäly löysi luonnolliset BRP- ja BRP3-laihdutuspeptidit ilman pahoinvoinnin merkkejä eläinkokeissa, Katrin Svensson ja Laetitia Coassolo (Stanford Medicine / Kööpenhaminan yliopisto), Nature ja Cell / ScienceDaily
+- Kahden epätäydellisen tekoälymallin yhteistyö löysi 8 altermagneettista kvanttimateriaaliehdokasta, Myung Joon Han ym. (KAIST / Renmin / Microsoft Research), Advanced Materials / EurekAlert!
+- 1–3 raaka-aineen ruokavaihdot tekevät aterioista +10 % terveellisempiä ja 22–34 % halvempia, Trevor Chan ja Ilias Tagkopoulos (UC Davis), PLOS Digital Health / ScienceDaily
