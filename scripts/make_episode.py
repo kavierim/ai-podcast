@@ -10,10 +10,11 @@ Steps
   5. write build/episode.json and print paths for the GitHub Actions workflow
 
 Scheduling logic
-  The workflow is triggered at 04:00/05:00 UTC (morning) and 12:45/13:45 UTC
+  The workflow is triggered at 03:58/04:58 UTC (morning) and 12:45/13:45 UTC
   (afternoon). Because Helsinki is UTC+2 in winter and UTC+3 in summer, each local
-  run time is covered exactly once a year round: a scheduled run only proceeds when
-  the Helsinki hour is 7 (morning) or 15 (afternoon). workflow_dispatch always runs.
+  run time is covered exactly once a year round: a scheduled run only proceeds inside
+  the morning window (Helsinki 06:55-09:59, i.e. 06:58 winter / 06:58 summer) or the
+  afternoon window (15:00-17:59). workflow_dispatch always runs.
 
 Usage:
   python scripts/make_episode.py --mode auto          # CI (schedule-aware)
@@ -78,22 +79,25 @@ def release_exists(tag: str) -> bool:
         return False
 
 
-def decide_mode(requested: str, force: bool) -> tuple[str | None, dt.datetime]:
+def decide_mode(
+    requested: str, force: bool, now: dt.datetime | None = None
+) -> tuple[str | None, dt.datetime]:
     """Pick the episode type.
 
-    Scheduled runs (workflow cron at 04:00/05:00 and 12:45/13:45 UTC) pass a time
+    Scheduled runs (workflow cron at 03:58/04:58 and 12:45/13:45 UTC) pass a time
     window instead of an exact minute so GitHub's scheduler delay is tolerated:
-      * morning window: Helsinki hour 7-9  -> aamu
-      * afternoon window: Helsinki hour 15-17 -> ilta
+      * morning window: Helsinki 06:55-09:59 -> aamu (06:58 in both winter and summer)
+      * afternoon window: Helsinki 15:00-17:59 -> ilta (15:45 in both)
     A run inside the window is skipped when a release for that date+mode already
     exists, so the two UTC crons (winter/summer offsets) never double-publish.
     """
-    now = dt.datetime.now(ZoneInfo("Europe/Helsinki"))
+    now = now or dt.datetime.now(ZoneInfo("Europe/Helsinki"))
     event = os.environ.get("GITHUB_EVENT_NAME", "")
     if event == "schedule" and not force:
-        if 7 <= now.hour < 10:
+        minutes = now.hour * 60 + now.minute
+        if 6 * 60 + 55 <= minutes < 10 * 60:
             mode = "aamu"
-        elif 15 <= now.hour < 18:
+        elif 15 * 60 <= minutes < 18 * 60:
             mode = "ilta"
         else:
             log(f"ajastettu ajo klo {now:%H:%M} Helsingin aikaa ei osu jakson aikaikkunaan -> ohitetaan")

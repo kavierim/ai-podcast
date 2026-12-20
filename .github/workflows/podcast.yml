@@ -2,12 +2,13 @@ name: AI-podcast
 
 on:
   schedule:
-    # Morning: 04:00 & 05:00 UTC -> 06:00/07:00 (winter) or 07:00/08:00 (summer) Helsinki.
+    # Morning: 03:58 & 04:58 UTC -> 05:58/06:58 (winter) or 06:58/07:58 (summer) Helsinki.
+    #   Off the top of the hour on purpose: GitHub Actions' scheduler is congested at :00.
     # Afternoon: 12:45 & 13:45 UTC -> 14:45/15:45 (winter) or 15:45/16:45 (summer) Helsinki.
     # scripts/make_episode.py picks the right window and skips when the episode
     # already exists, so exactly one episode per slot is published year round.
-    - cron: '0 4 * * *'
-    - cron: '0 5 * * *'
+    - cron: '58 3 * * *'
+    - cron: '58 4 * * *'
     - cron: '45 12 * * *'
     - cron: '45 13 * * *'
   workflow_dispatch:
