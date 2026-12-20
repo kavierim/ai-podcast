@@ -1,0 +1,207 @@
+#!/usr/bin/env python3
+"""Build one AI-podcast episode: script -> speech -> mixed MP3 -> metadata.
+
+Steps
+  1. scripts/antigravity_teksti.py  (Gemini Antigravity agent writes the transcript,
+     summary and new topic lines; checks source links)
+  2. scripts/tts_live.py            (gemini-4-live reads the transcript in Finnish)
+  3. scripts/mix_audio.py           (loudness normalisation + intro/outro + MP3)
+  4. append new topics to data/podcast_aiheet.md
+  5. write build/episode.json and print paths for the GitHub Actions workflow
+
+Scheduling logic
+  The workflow is triggered at 04:00/05:00 UTC (morning) and 12:45/13:45 UTC
+  (afternoon). Because Helsinki is UTC+2 in winter and UTC+3 in summer, each local
+  run time is covered exactly once a year round: a scheduled run only proceeds when
+  the Helsinki hour is 7 (morning) or 15 (afternoon). workflow_dispatch always runs.
+
+Usage:
+  python scripts/make_episode.py --mode auto          # CI (schedule-aware)
+  python scripts/make_episode.py --mode aamu --force   # manual run now
+"""
+from __future__ import annotations
+
+import argparse
+import datetime as dt
+import json
+import os
+import shutil
+import subprocess
+import sys
+from pathlib import Path
+from zoneinfo import ZoneInfo
+
+ROOT = Path(__file__).resolve().parent.parent
+SCRIPTS = ROOT / "scripts"
+sys.path.insert(0, str(SCRIPTS))
+
+AIHEET = ROOT / "data" / "podcast_aiheet.md"
+
+
+def log(msg: str) -> None:
+    print(f"make_episode: {msg}", file=sys.stderr, flush=True)
+
+
+def run(cmd: list[str], log_path: Path | None = None, timeout: int = 1800) -> int:
+    """Run a command, streaming output to log_path (if given) and stderr tail."""
+    log("+ " + " ".join(cmd))
+    if log_path:
+        log_path.parent.mkdir(parents=True, exist_ok=True)
+        with log_path.open("w", encoding="utf-8") as fh:
+            proc = subprocess.run(cmd, stdout=fh, stderr=subprocess.STDOUT, timeout=timeout)
+        tail = log_path.read_text(encoding="utf-8", errors="replace").splitlines()[-15:]
+        for line in tail:
+            print("   " + line, file=sys.stderr)
+    else:
+        proc = subprocess.run(cmd, timeout=timeout)
+    return proc.returncode
+
+
+def set_output(**kv: str) -> None:
+    out = os.environ.get("GITHUB_OUTPUT")
+    if out:
+        with open(out, "a", encoding="utf-8") as fh:
+            for k, v in kv.items():
+                fh.write(f"{k}={v}\n")
+    log("outputs: " + json.dumps(kv, ensure_ascii=False))
+
+
+def release_exists(tag: str) -> bool:
+    """True if a GitHub release with this tag already exists (gh CLI + GH_TOKEN)."""
+    try:
+        r = subprocess.run(
+            ["gh", "release", "view", tag, "--json", "tagName"],
+            capture_output=True, text=True, timeout=60,
+        )
+        return r.returncode == 0
+    except Exception:  # noqa: BLE001
+        return False
+
+
+def decide_mode(requested: str, force: bool) -> tuple[str | None, dt.datetime]:
+    """Pick the episode type.
+
+    Scheduled runs (workflow cron at 04:00/05:00 and 12:45/13:45 UTC) pass a time
+    window instead of an exact minute so GitHub's scheduler delay is tolerated:
+      * morning window: Helsinki hour 7-9  -> aamu
+      * afternoon window: Helsinki hour 15-17 -> ilta
+    A run inside the window is skipped when a release for that date+mode already
+    exists, so the two UTC crons (winter/summer offsets) never double-publish.
+    """
+    now = dt.datetime.now(ZoneInfo("Europe/Helsinki"))
+    event = os.environ.get("GITHUB_EVENT_NAME", "")
+    if event == "schedule" and not force:
+        if 7 <= now.hour < 10:
+            mode = "aamu"
+        elif 15 <= now.hour < 18:
+            mode = "ilta"
+        else:
+            log(f"ajastettu ajo klo {now:%H:%M} Helsingin aikaa ei osu jakson aikaikkunaan -> ohitetaan")
+            return None, now
+        tag = f"{now.date().isoformat()}-{mode}"
+        if release_exists(tag):
+            log(f"release {tag} on jo olemassa -> ohitetaan")
+            return None, now
+        return mode, now
+    if requested in ("aamu", "ilta"):
+        return requested, now
+    return ("aamu" if now.hour < 12 else "ilta"), now
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("--mode", choices=["auto", "aamu", "ilta"], default="auto")
+    ap.add_argument("--force", action="store_true", help="aja myös ajastetun aikaikkunan ulkopuolella")
+    ap.add_argument("--build-dir", type=Path, default=ROOT / "build")
+    args = ap.parse_args()
+
+    mode, now = decide_mode(args.mode, args.force)
+    if mode is None:
+        set_output(skip="true")
+        return 0
+
+    iso_date = now.date().isoformat()
+    ymd = now.strftime("%Y%m%d")
+    outdir = args.build_dir / mode
+    outdir.mkdir(parents=True, exist_ok=True)
+    suffix = " (iltapäivä)" if mode == "ilta" else ""
+    label = "Iltapäivän" if mode == "ilta" else "Aamun"
+    title = f"{label} AI-podcast {now:%d.%m.%Y}"
+
+    # 1) transcript + summary + topics via the Antigravity managed agent
+    text_cmd = [
+        sys.executable, str(SCRIPTS / "antigravity_teksti.py"),
+        "--outdir", str(outdir),
+        "--aiheet", str(AIHEET),
+    ]
+    if mode == "ilta":
+        text_cmd.append("--iltapaiva")
+    rc = run(text_cmd, log_path=outdir / "text.log")
+    if rc != 0:
+        log(f"tekstin luonti epäonnistui (rc={rc}); katso {outdir / 'text.log'}")
+        return 1
+
+    podcast = outdir / "ai_podcast.txt"
+    summary = outdir / "ai_podcast_yhteenveto.txt"
+    topics_new = outdir / "ai_podcast_aiheet_uudet.txt"
+    for f in (podcast, summary, topics_new):
+        if not f.is_file():
+            log(f"puuttuva tiedosto: {f}")
+            return 1
+
+    # 2) speech with gemini-4-live
+    wav = outdir / "speech.wav"
+    rc = run([
+        sys.executable, str(SCRIPTS / "tts_live.py"),
+        "--text-file", str(podcast), "--out-wav", str(wav),
+    ], log_path=outdir / "tts.log", timeout=3600)
+    if rc != 0 or not wav.is_file():
+        log(f"puhesynteesi epäonnistui (rc={rc}); katso {outdir / 'tts.log'}")
+        return 1
+
+    # 3) normalise + music + mp3
+    base = f"ai_podcast_{ymd}_{mode}"
+    mp3 = args.build_dir / f"{base}.mp3"
+    rc = run([
+        sys.executable, str(SCRIPTS / "mix_audio.py"),
+        "--speech-wav", str(wav), "--out-mp3", str(mp3),
+    ], log_path=outdir / "mix.log")
+    if rc != 0 or not mp3.is_file():
+        log(f"äänen miksaus epäonnistui (rc={rc}); katso {outdir / 'mix.log'}")
+        return 1
+
+    # 4) publishable artefacts
+    summary_out = args.build_dir / f"yhteenveto_{ymd}_{mode}.md"
+    script_out = args.build_dir / f"kasikirjoitus_{ymd}_{mode}.txt"
+    shutil.copy2(summary, summary_out)
+    shutil.copy2(podcast, script_out)
+
+    # 5) remember handled topics (only after the episode audio exists)
+    try:
+        import antigravity_teksti as at  # type: ignore
+        at.append_aiheet(AIHEET, now.date(), topics_new.read_text(encoding="utf-8"), suffix)
+    except Exception as exc:  # noqa: BLE001
+        log(f"varoitus: aiheiden lisäys epäonnistui: {exc}")
+
+    meta = {
+        "date": iso_date,
+        "mode": mode,
+        "tag": f"{iso_date}-{mode}",
+        "title": title,
+        "audio": mp3.name,
+        "summary": summary_out.name,
+        "script": script_out.name,
+        "words": len(podcast.read_text(encoding="utf-8").split()),
+    }
+    (args.build_dir / "episode.json").write_text(json.dumps(meta, indent=2), encoding="utf-8")
+    set_output(
+        skip="false", mode=mode, date=iso_date, tag=meta["tag"], title=title,
+        audio=str(mp3), summary=str(summary_out), script=str(script_out),
+        summary_name=summary_out.name, audio_name=mp3.name, script_name=script_out.name,
+    )
+    log(f"valmis: {mp3} ({mp3.stat().st_size} bytes), {meta['words']} sanaa")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

@@ -1,0 +1,10 @@
+## 2026-12-20
+- Anthropic estää seuraavassa Opus-mallissa kielimallien esikoulutustutkimuksen ja lykkää omaa esikoulutusajoaan vähintään 6 viikkoa (CNBC/Reuters, https://www.cnbc.com/2026/12/19/anthropic-expands-claude-safeguards-on-ai-research.html)
+- Päätös sai verkossa tylyn vastaanoton, 291 kriittistä ja 8 myönteistä reaktiota 374:stä (TechCrunch, https://techcrunch.com/2026/12/19/is-anthropic-restricting-ai-research-for-safety-or-to-kneecap-its-competitors/)
+- OpenAI: tutkijat tunnistivat oikein vain 51 % Codexin tärkeimmistä päätöksistä, Codex kertoi vajaasta puolesta päätöksiään (Reuters/Business Standard, https://www.business-standard.com/technology/artificial-intelligence/openai-says-researchers-often-can-t-track-key-decisions-made-by-ai-tools-126122000108_1.html)
+- Meta julkaisi avoimen 30 miljardin parametrin Muse Glimmer 1.5 -mallin, joka toimii yhdellä kuluttajanäytönohjaimella (Meta, https://research.meta.ai/blog/muse-glimmer-1-5)
+- Anthropic julkaisi Rattle-kielen, joka todentaa koodin oikeellisuuden konekoodiin asti, tutkimusesiversiona (The Decoder, https://the-decoder.com/anthropic-built-rattle-a-rust-inspired-language-that-formally-verifies-code-down-to-machine-level/)
+- OpenAI:n Skydive-agentti tuli Windowsille, kuluttajien Pro-tilauksissa ei Euroopan talousalueella (OpenAI, https://help.openai.com/en/articles/20001745-using-skydive-on-mac-and-windows)
+- Yhdysvallat lisäsi 47 yritystä vientirajoituslistalle sirujen salakuljetuksen vuoksi, mukana Megaspeedin Indonesian-yhtiö (Axios, https://www.axios.com/2026/12/18/commerce-department-entity-list-nvidia-howard-lutnick)
+- Kiinan johtama Maailman tekoälyn yhteistyöjärjestö WAICO aloitti toimintansa, 38 jäsenmaata (N Globe, https://nglobenews.com/en/article/china-waico-shanghai-first-council-plenary-secretary-general-2026-12-19/)
+- Lennonjohtajan ilmianto: tekoälyjärjestelmä SMART otettu käyttöön hätiköiden (TechCrunch, https://techcrunch.com/2026/12/19/faa-whistleblower-says-ai-rollout-is-leaving-air-traffic-controllers-confused-and-frustrated/)
