@@ -435,7 +435,6 @@ def run_agent(
             input=prompt,
             environment="remote",
             background=True,
-            agent_config={"type": "antigravity", "model": "gemini-4-hydrogen"},
         )
     except Exception as exc:
         write_heartbeat(
