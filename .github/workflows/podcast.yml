@@ -2,15 +2,21 @@ name: AI-podcast
 
 on:
   schedule:
-    # Morning: 03:58 & 04:58 UTC -> 05:58/06:58 (winter) or 06:58/07:58 (summer) Helsinki.
+    # Morning: 03:58 & 04:58 UTC -> 06:58 Helsinki (winter 05:58 on the first one),
+    #   plus a safety net at 09:15 UTC (11:15/12:15 Helsinki) in case GitHub delays or
+    #   drops the early crons.
+    # Afternoon: 12:45 & 13:45 UTC -> 15:45 Helsinki, plus a safety net at 15:15 UTC
+    #   (17:15/18:15 Helsinki).
     #   Off the top of the hour on purpose: GitHub Actions' scheduler is congested at :00.
-    # Afternoon: 12:45 & 13:45 UTC -> 14:45/15:45 (winter) or 15:45/16:45 (summer) Helsinki.
-    # scripts/make_episode.py picks the right window and skips when the episode
-    # already exists, so exactly one episode per slot is published year round.
+    # scripts/make_episode.py picks the slot by Helsinki clock (before 14:30 = aamu,
+    # later = ilta) and skips when that release already exists, so exactly one episode
+    # per slot is published year round and late runs still fill a missing episode.
     - cron: '58 3 * * *'
     - cron: '58 4 * * *'
+    - cron: '15 9 * * *'
     - cron: '45 12 * * *'
     - cron: '45 13 * * *'
+    - cron: '15 15 * * *'
   workflow_dispatch:
     inputs:
       mode:

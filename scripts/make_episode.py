@@ -10,11 +10,11 @@ Steps
   5. write build/episode.json and print paths for the GitHub Actions workflow
 
 Scheduling logic
-  The workflow is triggered at 03:58/04:58 UTC (morning) and 12:45/13:45 UTC
-  (afternoon). Because Helsinki is UTC+2 in winter and UTC+3 in summer, each local
-  run time is covered exactly once a year round: a scheduled run only proceeds inside
-  the morning window (Helsinki 06:55-09:59, i.e. 06:58 winter / 06:58 summer) or the
-  afternoon window (15:00-17:59). workflow_dispatch always runs.
+  The workflow is triggered at 03:58/04:58/09:15 UTC (morning) and 12:45/13:45/15:15 UTC
+  (afternoon). A scheduled run picks the slot from the Helsinki clock (before 14:30 ->
+  aamu, later -> ilta) and only skips when that date+slot release already exists, so the
+  extra safety crons and the winter/summer UTC offsets never double-publish, and a run
+  that GitHub delayed by hours still fills a missing episode. workflow_dispatch always runs.
 
 Usage:
   python scripts/make_episode.py --mode auto          # CI (schedule-aware)
@@ -85,28 +85,24 @@ def decide_mode(
 ) -> tuple[str | None, dt.datetime]:
     """Pick the episode type.
 
-    Scheduled runs (workflow cron at 03:58/04:58 and 12:45/13:45 UTC) pass a time
-    window instead of an exact minute so GitHub's scheduler delay is tolerated:
-      * morning window: Helsinki 06:55-09:59 -> aamu (06:58 in both winter and summer)
-      * afternoon window: Helsinki 15:00-17:59 -> ilta (15:45 in both)
-    A run inside the window is skipped when a release for that date+mode already
-    exists, so the two UTC crons (winter/summer offsets) never double-publish.
+    Scheduled runs (workflow cron at 03:58/04:58/09:15 and 12:45/13:45/15:15 UTC) are
+    tolerant of GitHub's scheduler delay, which can be hours (seen 21.12.2026: the
+    03:58/04:58 UTC morning crons fired at 13:26/14:31 Helsinki):
+      * Helsinki before 14:30 -> aamu (covers 06:58 both winter and summer + late morning runs)
+      * Helsinki 14:30 or later -> ilta (15:45 both winter and summer + late afternoon runs)
+    A run is skipped when a release for that date+mode already exists, so the extra
+    crons and the two UTC offsets never double-publish.
     """
     now = now or dt.datetime.now(ZoneInfo("Europe/Helsinki"))
     event = os.environ.get("GITHUB_EVENT_NAME", "")
     if event == "schedule" and not force:
         minutes = now.hour * 60 + now.minute
-        if 6 * 60 + 55 <= minutes < 10 * 60:
-            mode = "aamu"
-        elif 15 * 60 <= minutes < 18 * 60:
-            mode = "ilta"
-        else:
-            log(f"ajastettu ajo klo {now:%H:%M} Helsingin aikaa ei osu jakson aikaikkunaan -> ohitetaan")
-            return None, now
+        mode = "aamu" if minutes < 14 * 60 + 30 else "ilta"
         tag = f"{now.date().isoformat()}-{mode}"
         if release_exists(tag):
-            log(f"release {tag} on jo olemassa -> ohitetaan")
+            log(f"release {tag} on jo olemassa -> ohitetaan (kello {now:%H:%M})")
             return None, now
+        log(f"ajastettu ajo klo {now:%H:%M} -> {mode} (release {tag} puuttuu) ")
         return mode, now
     if requested in ("aamu", "ilta"):
         return requested, now
