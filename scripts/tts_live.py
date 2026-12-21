@@ -19,8 +19,9 @@ Environment:
     GEMINI_API_KEY   (required)
     TTS_VOICE        prebuilt voice name, default "Charon"
     TTS_MODEL        default "gemini-4-live"
-    TTS_TEMPO        tempo multiplier for ffmpeg atempo (pitch-preserving),
-                     default "1.12"; 1.0 disables
+    TTS_TEMPO        tempo multiplier for ffmpeg atempo (pitch-preserving):
+                     "1.0" (default) = no atempo at all, natural model pace;
+                     >1.0 = minimum tempo, raised adaptively up to --tempo-max
 """
 from __future__ import annotations
 
@@ -38,7 +39,7 @@ from pathlib import Path
 from google import genai
 
 SAMPLE_RATE = 24000  # Live API output: raw 16-bit PCM, 24 kHz, mono, little-endian
-DEFAULT_TEMPO = "1.12"
+DEFAULT_TEMPO = "1.0"
 DEFAULT_MAX_CHARS = 420
 CHARS_PER_SEC = 24.0  # measured Finnish read rate at tempo 1.0 (11 410 chars / 470 s)
 TARGET_OUT_CHARS_PER_SEC = 22.0  # desired final pace after atempo (~7-9 min episode)
@@ -217,7 +218,7 @@ def main() -> int:
     ap.add_argument("--model", default=os.environ.get("TTS_MODEL", "gemini-4-live"))
     ap.add_argument(
         "--tempo", type=float, default=float(os.environ.get("TTS_TEMPO", DEFAULT_TEMPO)),
-        help="minimitempo (atempo-kerroin); adaptiivinen korotus ylös --tempo-max:iin asti",
+        help="1.0 = ei nopeutusta; >1.0 minimitempo, adaptiivinen korotus --tempo-max:iin asti",
     )
     ap.add_argument("--tempo-max", type=float, default=1.45)
     ap.add_argument("--max-chars", type=int, default=DEFAULT_MAX_CHARS)
@@ -257,8 +258,12 @@ def main() -> int:
     raw_dur = pcm_duration(bytes(pcm_all))
     raw_rate = len(text) / raw_dur
     # Keep the final pace consistent: gemini-4-live reads the short chunks slower
-    # (~16 chars/s) than a whole episode (~24 chars/s), so raise atempo adaptively.
-    tempo_target = min(max(args.tempo, TARGET_OUT_CHARS_PER_SEC / raw_rate), args.tempo_max)
+    # (~16 chars/s) than a whole episode (~24 chars/s), so a tempo > 1.0 is raised
+    # adaptively. TTS_TEMPO=1.0 means no atempo at all (natural model pace).
+    if args.tempo <= 1.0:
+        tempo_target = 1.0
+    else:
+        tempo_target = min(max(args.tempo, TARGET_OUT_CHARS_PER_SEC / raw_rate), args.tempo_max)
     log(f"lukunopeus {raw_rate:.1f} merkkiä/s -> tempo {tempo_target:.2f}")
     tempo_used = tempo_target if apply_tempo(args.out_wav, tempo_target) else 1.0
     dur = raw_dur / tempo_used

@@ -48,6 +48,7 @@ jobs:
       GH_TOKEN: ${{ github.token }}
       PYTHONUNBUFFERED: '1'
       TZ: Europe/Helsinki
+      TTS_TEMPO: '1'
     steps:
       - name: Checkout
         uses: actions/checkout@v4
