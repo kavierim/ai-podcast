@@ -469,3 +469,12 @@ Jokainen jakso lisää tänne päivämäärän ja yhden rivin per juttu. Ennen a
 - Timothée Chalamet vaati Saturday Night Livessä suojakaiteita tekoälylle, Chuck Schumer ja Elizabeth Warren vastasivat tukevansa sääntelyä (TechCrunch)
 - Denis Villeneuve: kolmannessa Dyyni-elokuvassa ei ole lainkaan tekoälyä, varoitus luovan prosessin korvaamisesta (TechCrunch)
 - Intiassa tekoälyn vauhdittamat astrologiasovellukset (190+ milj. latausta) ohittivat deittisovellukset (171 milj.), Astro99 ja Reva yli puolet Q3-kasvusta (TechCrunch / Sensor Tower)
+## 2026-12-21 (iltapäivä)
+- Kööpenhaminan yliopisto (Heckenbach, Scheibye-Knudsen): kuolleisuusriskin ennustaminen yhdestä päivystyksen kasvokuvasta, +34 % vs. EWS, ScienceDaily / Nature Communications
+- Trinity College Dublin (Agustin Ibanez ym.): tekoälypohjainen puhekello ikääntymiseen, dementiaan ja sosiaaliseen kuormitukseen, 2 928 osallistujaa, ScienceDaily / Science Advances
+- Tohokun yliopisto (Lin Gu ym.): 500 milj. vuoden värinäön evoluution simulointi ja tehtäväkohtaiset kamerasuodattimet, Asia Research News / NeurIPS 2026
+- Enveda (Viswa Colluru): ENV-096-maksasairauslääkkeen IND läpäisi FDA:n Clauden luonnostelemilla asiakirjoilla (4 h vs. 3 kk), Pharmaphorum
+- UC Santa Cruz (Jason Eshraghian) ja Intel Labs: matriisikertolaskuton kielimalli Loihi 2 -siruilla, 100 tok/s 2,5 watilla, UC Santa Cruz News / Nature Computational Science
+- V3sr: chonk.cpp, avoin MIT-lisensoitu llama.cpp-laajennus, 95B NemoChonk 108,2 tok/s yhdellä RTX 3090:llä, GitHub / Show HN
+- CryogenicPlanet (Rahul Tarak): agent-compress, avoin macOS-työkalu koodausagenttikeskustelujen pakkaamiseen (-74 %), GitHub
+- asadm: Mighty Camera, minikokoinen 3D-lidar- ja SLAM-kameramoduuli drooneille ja roboteille, Hacker News Show HN
