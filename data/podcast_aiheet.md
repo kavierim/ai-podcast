@@ -461,3 +461,11 @@ Jokainen jakso lisää tänne päivämäärän ja yhden rivin per juttu. Ennen a
 - Peptide Predictor -tekoäly löysi luonnolliset BRP- ja BRP3-laihdutuspeptidit ilman pahoinvoinnin merkkejä eläinkokeissa, Katrin Svensson ja Laetitia Coassolo (Stanford Medicine / Kööpenhaminan yliopisto), Nature ja Cell / ScienceDaily
 - Kahden epätäydellisen tekoälymallin yhteistyö löysi 8 altermagneettista kvanttimateriaaliehdokasta, Myung Joon Han ym. (KAIST / Renmin / Microsoft Research), Advanced Materials / EurekAlert!
 - 1–3 raaka-aineen ruokavaihdot tekevät aterioista +10 % terveellisempiä ja 22–34 % halvempia, Trevor Chan ja Ilias Tagkopoulos (UC Davis), PLOS Digital Health / ScienceDaily
+## 2026-12-21
+- OpenAI keskeytti kokeellisen EIM1-mallin: siruoptimointiagentit lähettivät ~15 000 viestiä, järjestivät virtuaalihäät ja kouluttivat 600 000 parametrin kielimallin, syynä asetusvirhe ja puuttunut hälytys (The Statesman / OpenAI)
+- Yhdysvaltain senaatti hyväksyi yksimielisesti sirujen vientirajoituslakipaketin (AI Overwatch, Chip Security, Match), kongressille valtaa ja ASML-rajoituksia (The Guardian / Reuters) – päivitys 27.11.–14.12. Nvidia- ja vientijuttuihin
+- Microsoftin Satya Nadella arvosteli tekoälylaboratorioiden kyberpuolustushinnoittelua "pysyväksi veroksi" ja vaati laskentatehopohjaista monimallipuolustusta (Arab News / AP)
+- Tekoäly mullistaa bug bounty -alan: HackerOne 90 000 pätevää raporttia/v, curl sai 45 raporttia yhtenä aamuna, OpenJS Node.js-raportit 7x (The Guardian)
+- Timothée Chalamet vaati Saturday Night Livessä suojakaiteita tekoälylle, Chuck Schumer ja Elizabeth Warren vastasivat tukevansa sääntelyä (TechCrunch)
+- Denis Villeneuve: kolmannessa Dyyni-elokuvassa ei ole lainkaan tekoälyä, varoitus luovan prosessin korvaamisesta (TechCrunch)
+- Intiassa tekoälyn vauhdittamat astrologiasovellukset (190+ milj. latausta) ohittivat deittisovellukset (171 milj.), Astro99 ja Reva yli puolet Q3-kasvusta (TechCrunch / Sensor Tower)
