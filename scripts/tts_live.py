@@ -41,6 +41,7 @@ SAMPLE_RATE = 24000  # Live API output: raw 16-bit PCM, 24 kHz, mono, little-end
 DEFAULT_TEMPO = "1.12"
 DEFAULT_MAX_CHARS = 420
 CHARS_PER_SEC = 24.0  # measured Finnish read rate at tempo 1.0 (11 410 chars / 470 s)
+TARGET_OUT_CHARS_PER_SEC = 22.0  # desired final pace after atempo (~7-9 min episode)
 MIN_DURATION_RATIO = 0.62  # audio must cover at least this share of the estimate
 PAUSE_MS = 250  # silence inserted between chunks
 
@@ -215,8 +216,10 @@ def main() -> int:
     ap.add_argument("--voice", default=os.environ.get("TTS_VOICE", "Charon"))
     ap.add_argument("--model", default=os.environ.get("TTS_MODEL", "gemini-4-live"))
     ap.add_argument(
-        "--tempo", type=float, default=float(os.environ.get("TTS_TEMPO", DEFAULT_TEMPO))
+        "--tempo", type=float, default=float(os.environ.get("TTS_TEMPO", DEFAULT_TEMPO)),
+        help="minimitempo (atempo-kerroin); adaptiivinen korotus ylös --tempo-max:iin asti",
     )
+    ap.add_argument("--tempo-max", type=float, default=1.45)
     ap.add_argument("--max-chars", type=int, default=DEFAULT_MAX_CHARS)
     ap.add_argument("--attempts", type=int, default=3)
     args = ap.parse_args()
@@ -252,7 +255,12 @@ def main() -> int:
 
     write_wav(args.out_wav, bytes(pcm_all))
     raw_dur = pcm_duration(bytes(pcm_all))
-    tempo_used = args.tempo if apply_tempo(args.out_wav, args.tempo) else 1.0
+    raw_rate = len(text) / raw_dur
+    # Keep the final pace consistent: gemini-4-live reads the short chunks slower
+    # (~16 chars/s) than a whole episode (~24 chars/s), so raise atempo adaptively.
+    tempo_target = min(max(args.tempo, TARGET_OUT_CHARS_PER_SEC / raw_rate), args.tempo_max)
+    log(f"lukunopeus {raw_rate:.1f} merkkiä/s -> tempo {tempo_target:.2f}")
+    tempo_used = tempo_target if apply_tempo(args.out_wav, tempo_target) else 1.0
     dur = raw_dur / tempo_used
     words = len(text.split())
     want_total = expected_duration(text) / tempo_used
