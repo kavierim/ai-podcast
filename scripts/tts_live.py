@@ -6,6 +6,13 @@ response_modalities=["AUDIO"]. The model reads the given text verbatim in Finnis
 The free tier of gemini-4-live is free of charge (no daily request cap); the only
 limit is tokens-per-minute.
 
+The text is split at sentence boundaries into short chunks (max --max-chars per
+request) and each chunk is synthesised in its own Live session. A single long
+request can come back truncated (the model ends the turn early - seen 21.12.2026:
+1204 words -> 33 s of audio), so every chunk is checked against the duration
+expected from its character count and re-synthesised when it is clearly short.
+The chunk PCMs are concatenated with a short pause between them.
+
 Usage:
     python scripts/tts_live.py --text-file build/aamu/ai_podcast.txt --out-wav build/aamu/speech.wav
 Environment:
@@ -20,6 +27,7 @@ from __future__ import annotations
 import argparse
 import asyncio
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -31,6 +39,10 @@ from google import genai
 
 SAMPLE_RATE = 24000  # Live API output: raw 16-bit PCM, 24 kHz, mono, little-endian
 DEFAULT_TEMPO = "1.12"
+DEFAULT_MAX_CHARS = 420
+CHARS_PER_SEC = 24.0  # measured Finnish read rate at tempo 1.0 (11 410 chars / 470 s)
+MIN_DURATION_RATIO = 0.62  # audio must cover at least this share of the estimate
+PAUSE_MS = 250  # silence inserted between chunks
 
 SYSTEM_INSTRUCTION = (
     "You are the voice of a Finnish AI news podcast. Read the user's text aloud "
@@ -39,7 +51,7 @@ SYSTEM_INSTRUCTION = (
     "morning-show host. Keep the delivery bright, friendly and upbeat, never solemn, "
     "heavy or drawn out. Keep every word clear and articulate. "
     "Do not add, omit, summarise or change any words. Do not read markup or tags. "
-    "Start speaking right away and read to the very end of the text."
+    "Start speaking right away and read every sentence of the text to the very end."
 )
 
 
@@ -51,7 +63,45 @@ def make_client(api_key: str) -> genai.Client:
     return genai.Client(api_key=api_key, http_options={"api_version": "v1beta"})
 
 
-async def synth(client: genai.Client, model: str, voice: str, text: str) -> bytes:
+def split_into_chunks(text: str, max_chars: int = DEFAULT_MAX_CHARS) -> list[str]:
+    """Split text at sentence boundaries into chunks of at most ~max_chars."""
+    units: list[str] = []
+    for para in re.split(r"\n+", text):
+        para = para.strip()
+        if not para:
+            continue
+        for sent in re.split(r"(?<=[.!?…])\s+", para):
+            sent = sent.strip()
+            if not sent:
+                continue
+            if len(sent) <= max_chars:
+                units.append(sent)
+                continue
+            # Very long sentence: hard-split on spaces/commas into <= max_chars pieces.
+            rest = sent
+            while len(rest) > max_chars:
+                cut = rest.rfind(" ", 0, max_chars)
+                if cut < max_chars // 2:
+                    cut = max_chars
+                units.append(rest[:cut].strip())
+                rest = rest[cut:].strip()
+            if rest:
+                units.append(rest)
+
+    chunks: list[str] = []
+    cur = ""
+    for unit in units:
+        if cur and len(cur) + 1 + len(unit) > max_chars:
+            chunks.append(cur)
+            cur = unit
+        else:
+            cur = f"{cur} {unit}".strip() if cur else unit
+    if cur:
+        chunks.append(cur)
+    return chunks
+
+
+async def synth_once(client: genai.Client, model: str, voice: str, text: str) -> bytes:
     config = {
         "response_modalities": ["AUDIO"],
         "system_instruction": SYSTEM_INSTRUCTION,
@@ -76,6 +126,57 @@ async def synth(client: genai.Client, model: str, voice: str, text: str) -> byte
             if sc and getattr(sc, "turn_complete", False):
                 break
     return bytes(pcm)
+
+
+def pcm_duration(pcm: bytes) -> float:
+    return len(pcm) / 2 / SAMPLE_RATE
+
+
+def expected_duration(text: str) -> float:
+    return len(text) / CHARS_PER_SEC
+
+
+def synth_chunk(
+    client: genai.Client,
+    model: str,
+    voice: str,
+    text: str,
+    idx: int,
+    total: int,
+    attempts: int = 3,
+) -> bytes:
+    """Synthesise one chunk, retrying when the returned audio is clearly truncated."""
+    want = expected_duration(text)
+    best = b""
+    for attempt in range(1, attempts + 1):
+        try:
+            pcm = asyncio.run(synth_once(client, model, voice, text))
+        except Exception as exc:  # noqa: BLE001
+            log(f"osa {idx}/{total}: yritys {attempt}/{attempts} virhe: {type(exc).__name__}: {exc}")
+            time.sleep(5 * attempt)
+            continue
+        got = pcm_duration(pcm)
+        if len(pcm) > len(best):
+            best = pcm
+        if got >= MIN_DURATION_RATIO * want:
+            log(
+                f"osa {idx}/{total}: {got:.1f} s (odotus {want:.1f} s), yritys {attempt}, "
+                f"{len(text)} merkkiä"
+            )
+            return pcm
+        log(
+            f"osa {idx}/{total}: liian lyhyt {got:.1f} s / odotus {want:.1f} s "
+            f"(yritys {attempt}/{attempts}) -> uudelleen"
+        )
+        time.sleep(5 * attempt)
+    if pcm_duration(best) >= 0.85 * want:
+        log(
+            f"osa {idx}/{total}: hyväksytään paras yritys {pcm_duration(best):.1f} s / odotus {want:.1f} s"
+        )
+        return best
+    raise RuntimeError(
+        f"osan {idx}/{total} synteesi katkesi: {pcm_duration(best):.1f} s, odotus {want:.1f} s"
+    )
 
 
 def write_wav(path: Path, pcm: bytes) -> None:
@@ -116,6 +217,7 @@ def main() -> int:
     ap.add_argument(
         "--tempo", type=float, default=float(os.environ.get("TTS_TEMPO", DEFAULT_TEMPO))
     )
+    ap.add_argument("--max-chars", type=int, default=DEFAULT_MAX_CHARS)
     ap.add_argument("--attempts", type=int, default=3)
     args = ap.parse_args()
 
@@ -128,31 +230,44 @@ def main() -> int:
         log(f"tyhjä teksti: {args.text_file}")
         return 2
 
+    chunks = split_into_chunks(text, args.max_chars)
+    if not chunks:
+        log("tekstistä ei saatu palasia")
+        return 2
+    log(f"{len(text)} merkkiä, {len(text.split())} sanaa -> {len(chunks)} palasta")
+
     client = make_client(key)
-    last_err: Exception | None = None
-    for attempt in range(1, args.attempts + 1):
-        t0 = time.time()
-        try:
-            pcm = asyncio.run(synth(client, args.model, args.voice, text))
-            if len(pcm) < SAMPLE_RATE:  # < 0.5 s of audio -> treat as failure
-                raise RuntimeError(f"liian lyhyt ääni: {len(pcm)} tavua")
-            write_wav(args.out_wav, pcm)
-            raw_dur = len(pcm) / 2 / SAMPLE_RATE
-            tempo_used = args.tempo if apply_tempo(args.out_wav, args.tempo) else 1.0
-            dur = raw_dur / tempo_used
-            log(
-                f"valmis {time.time() - t0:.1f} s: {dur:.1f} s ääntä, {len(text.split())} sanaa, "
-                f"{dur / 60:.2f} min, malli={args.model}, ääni={args.voice}, "
-                f"tempo={tempo_used:g} -> {args.out_wav}"
-            )
-            return 0
-        except Exception as exc:  # noqa: BLE001
-            last_err = exc
-            log(f"yritys {attempt}/{args.attempts} epäonnistui: {type(exc).__name__}: {exc}")
-            if attempt < args.attempts:
-                time.sleep(15 * attempt)
-    log(f"puhesynteesi epäonnistui: {last_err}")
-    return 1
+    t0 = time.time()
+    pcm_all = bytearray()
+    pause = b"\x00\x00" * int(SAMPLE_RATE * PAUSE_MS / 1000)
+    try:
+        for i, chunk in enumerate(chunks, 1):
+            pcm = synth_chunk(client, args.model, args.voice, chunk, i, len(chunks), args.attempts)
+            if pcm_all:
+                pcm_all += pause
+            pcm_all += pcm
+    except Exception as exc:  # noqa: BLE001
+        log(f"puhesynteesi epäonnistui: {type(exc).__name__}: {exc}")
+        return 1
+
+    write_wav(args.out_wav, bytes(pcm_all))
+    raw_dur = pcm_duration(bytes(pcm_all))
+    tempo_used = args.tempo if apply_tempo(args.out_wav, args.tempo) else 1.0
+    dur = raw_dur / tempo_used
+    words = len(text.split())
+    want_total = expected_duration(text) / tempo_used
+    if dur < MIN_DURATION_RATIO * want_total:
+        log(
+            f"ääni on liian lyhyt koko tekstiin: {dur:.1f} s, odotus ~{want_total:.0f} s, "
+            f"{words} sanaa -> hylätään"
+        )
+        return 1
+    log(
+        f"valmis {time.time() - t0:.1f} s: {dur:.1f} s ääntä, {words} sanaa, "
+        f"{dur / 60:.2f} min, {len(chunks)} palasta, malli={args.model}, ääni={args.voice}, "
+        f"tempo={tempo_used:g} -> {args.out_wav}"
+    )
+    return 0
 
 
 if __name__ == "__main__":
