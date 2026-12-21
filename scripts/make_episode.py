@@ -29,6 +29,7 @@ import os
 import shutil
 import subprocess
 import sys
+import time
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
@@ -137,12 +138,20 @@ def main() -> int:
         sys.executable, str(SCRIPTS / "antigravity_teksti.py"),
         "--outdir", str(outdir),
         "--aiheet", str(AIHEET),
+        "--timeout", "900",
     ]
     if mode == "ilta":
         text_cmd.append("--iltapaiva")
-    rc = run(text_cmd, log_path=outdir / "text.log")
+    rc = 1
+    for attempt in (1, 2):
+        rc = run(text_cmd, log_path=outdir / "text.log")
+        if rc == 0:
+            break
+        log(f"tekstin luonti epäonnistui (rc={rc}, yritys {attempt}/2)")
+        if attempt == 1:
+            time.sleep(30)
     if rc != 0:
-        log(f"tekstin luonti epäonnistui (rc={rc}); katso {outdir / 'text.log'}")
+        log(f"tekstin luonti epäonnistui kahdesti (rc={rc}); katso {outdir / 'text.log'}")
         return 1
 
     podcast = outdir / "ai_podcast.txt"
