@@ -50,7 +50,7 @@ from google.genai import types
 AGENT_ID = "antigravity-preview-09-2026"
 HELSINKI = ZoneInfo("Europe/Helsinki")
 DIR = Path(__file__).resolve().parent.parent
-DEFAULT_TIMEOUT_SEC = 900
+DEFAULT_TIMEOUT_SEC = 1200
 POLL_SEC = 5
 LOG_EVERY_SEC = 30
 HTTP_TIMEOUT_MS = 60_000
@@ -673,7 +673,7 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
         "--timeout",
         type=int,
         default=DEFAULT_TIMEOUT_SEC,
-        help="Aikaraja sekunteina (oletus 900)",
+        help="Aikaraja sekunteina (oletus 1200)",
     )
     p.add_argument(
         "--append-aiheet",
