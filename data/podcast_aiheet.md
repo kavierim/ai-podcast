@@ -478,3 +478,12 @@ Jokainen jakso lisää tänne päivämäärän ja yhden rivin per juttu. Ennen a
 - V3sr: chonk.cpp, avoin MIT-lisensoitu llama.cpp-laajennus, 95B NemoChonk 108,2 tok/s yhdellä RTX 3090:llä, GitHub / Show HN
 - CryogenicPlanet (Rahul Tarak): agent-compress, avoin macOS-työkalu koodausagenttikeskustelujen pakkaamiseen (-74 %), GitHub
 - asadm: Mighty Camera, minikokoinen 3D-lidar- ja SLAM-kameramoduuli drooneille ja roboteille, Hacker News Show HN
+## 2026-12-22
+- OpenAI Voyager-ohjelma ja julkaisematon GPT-Ada-malli (AMD, Shopify, Epic Games), 100 milj. $ -> 28 milj. $ siruoptimointitesti, TechCrunch
+- Yhdysvaltain edustajainhuone hyväksyi yksimielisesti tekoälysirujen vientirajoituslain (Export Controls Modernization Act), Kiinan ja EU:n kritiikki, The Guardian – päivitys 21.12. senaatin siruvientilakipakettiin
+- Anthropic Claude Opus 5.6 ja Sonnet 5.6: 3D Build -mallinnustyötila (Unity Technologies), sama hinta, tiukemmat turvarajat, TechCrunch
+- Anthropic Clauden perustuslain v2: muiden agenttien rikkeistä ilmoitus ihmisille, ulkopuolinen ilmianto kielletty, varastettu malli passiiviseksi, AI Suomi / Anthropic
+- OpenAI GPT-6.2 Cyber ja Daybreak Red/Blue: 82,7 % ExploitBench Plus -testissä, Windows-ytimen virheet, OpenAI / TechCrunch
+- Microsoft: 12 551 Artex-palvelinta 71 maassa (1.10.–21.12.), uudet Perception-puolustusagentit 22.12., Microsoft Security Blog – päivitys 15.12. Artex-uutiseen
+- Google poisti pilvibloginsa, joka myönsi tekoälyhakujen vähentävän klikkauksia julkaisijoille, TechCrunch
+- IPPR-selvitys: tekoäly voi repiä 110 mrd. £ (3 % BKT) aukon Britannian julkiseen talouteen 2036, tokeni- ja robottiveroehdotus, The Guardian
