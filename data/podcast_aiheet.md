@@ -487,3 +487,11 @@ Jokainen jakso lisää tänne päivämäärän ja yhden rivin per juttu. Ennen a
 - Microsoft: 12 551 Artex-palvelinta 71 maassa (1.10.–21.12.), uudet Perception-puolustusagentit 22.12., Microsoft Security Blog – päivitys 15.12. Artex-uutiseen
 - Google poisti pilvibloginsa, joka myönsi tekoälyhakujen vähentävän klikkauksia julkaisijoille, TechCrunch
 - IPPR-selvitys: tekoäly voi repiä 110 mrd. £ (3 % BKT) aukon Britannian julkiseen talouteen 2036, tokeni- ja robottiveroehdotus, The Guardian
+## 2026-12-22 (iltapäivä)
+- Distilled KokoroTTS / mesm-tts (Heart v4): 0,74 Mt selainpuhesynteesi pdn v3 WebAssembly-moottorilla, yli 1 300x reaaliaikaa yhdellä ytimellä, Apache 2.0, mesmertech, MesmerTools / Show HN
+- commontraces: yhteisöllinen CC0-kokoelma koodausagenttien istuntolokeille paikallisella tietojenpoistolla, commontraces, commontraces.org / Hacker News
+- unrefuse: lisäosa Pi-, Claude Code- ja OpenCode-työkaluihin kieltäytymisen ohittamiseen toisella mallilla (MITNC-1.0), Chris McKenzie / day50-dev, GitHub / Show HN
+- Supergif: Rust-kielellä tekoälyavusteisesti rakennettu GIF-pakkaaja (Oklab ja LZW-optimointi), 25,8–32,2 % pienemmät tiedostot 11 videon testissä, Jordan Fulghum, fulghum.io / Show HN
+- Science Breakthrough of the Year 2026: tekoälyn vaikutus matematiikkaan ja varoitus vaikeasti luettavista todistuksista, AAAS / Science, EurekAlert!
+- Reaaliaikainen 3D-hologrammiviestintä suoralla aaltorintaman mittauksella (28 kuvaa/s, 50 ms viive), YongKeun Park / KAIST, Opto-Electronic Advances / ScienceDaily
+- Bakteereilla toimiva elävä tietokone mikrokanavaverkostossa ja automaattisella kuva-analyysillä, Dan Nicolau / McGill University, Microsystems / ScienceDaily
