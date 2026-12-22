@@ -25,6 +25,10 @@ on:
         description: 'Ohita ajastettu aikaikkuna ja pakota ajo'
         type: boolean
         default: true
+      dry_run:
+        description: 'Vain esitarkistus, ei tuota jaksoa (smoke test)'
+        type: boolean
+        default: false
 
 concurrency:
   group: ai-podcast
@@ -63,21 +67,21 @@ jobs:
           FORCE: ${{ inputs.force }}
 
       - name: Setup Python
-        if: steps.pre.outputs.skip != 'true'
+        if: steps.pre.outputs.skip != 'true' && github.event.inputs.dry_run != 'true'
         uses: actions/setup-python@v5
         with:
           python-version: '3.12'
           cache: pip
 
       - name: Asenna riippuvuudet
-        if: steps.pre.outputs.skip != 'true'
+        if: steps.pre.outputs.skip != 'true' && github.event.inputs.dry_run != 'true'
         run: |
           command -v ffmpeg >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
           python -m pip install -q -r requirements.txt
 
       - name: Rakenna jakso (teksti -> puhe -> musiikki)
         id: build
-        if: steps.pre.outputs.skip != 'true'
+        if: steps.pre.outputs.skip != 'true' && github.event.inputs.dry_run != 'true'
         run: |
           set -euo pipefail
           python scripts/make_episode.py --mode "${{ steps.pre.outputs.mode }}" --force
