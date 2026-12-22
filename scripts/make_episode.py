@@ -85,24 +85,31 @@ def decide_mode(
 ) -> tuple[str | None, dt.datetime]:
     """Pick the episode type.
 
-    Scheduled runs (workflow cron at 03:58/04:58/09:15 and 12:45/13:45/15:15 UTC) are
-    tolerant of GitHub's scheduler delay, which can be hours (seen 21.12.2026: the
-    03:58/04:58 UTC morning crons fired at 13:26/14:31 Helsinki):
-      * Helsinki before 14:30 -> aamu (covers 06:58 both winter and summer + late morning runs)
-      * Helsinki 14:30 or later -> ilta (15:45 both winter and summer + late afternoon runs)
-    A run is skipped when a release for that date+mode already exists, so the extra
-    crons and the two UTC offsets never double-publish.
+    The workflow is scheduled every 30 minutes (cron '*/30 * * * *') because GitHub's
+    scheduler can delay a cron by hours or drop it (seen 21.-22.12.2026: the 03:58/04:58
+    UTC morning crons fired ~7.5 h late or not at all). The dense grid means some run
+    always lands shortly after the slot opens. A scheduled run:
+      * Helsinki 06:30-14:29 -> aamu (if that release is missing)
+      * Helsinki 14:30-21:00 -> ilta (if that release is missing)
+      * otherwise, or when the release already exists -> skip
+    so every slot is published exactly once a day, year round, with no outside trigger.
     """
     now = now or dt.datetime.now(ZoneInfo("Europe/Helsinki"))
     event = os.environ.get("GITHUB_EVENT_NAME", "")
     if event == "schedule" and not force:
         minutes = now.hour * 60 + now.minute
-        mode = "aamu" if minutes < 14 * 60 + 30 else "ilta"
+        if 6 * 60 + 30 <= minutes < 14 * 60 + 30:
+            mode = "aamu"
+        elif 14 * 60 + 30 <= minutes <= 21 * 60:
+            mode = "ilta"
+        else:
+            log(f"ajastettu ajo klo {now:%H:%M} on aikaikkunan ulkopuolella -> ohitetaan")
+            return None, now
         tag = f"{now.date().isoformat()}-{mode}"
         if release_exists(tag):
             log(f"release {tag} on jo olemassa -> ohitetaan (kello {now:%H:%M})")
             return None, now
-        log(f"ajastettu ajo klo {now:%H:%M} -> {mode} (release {tag} puuttuu) ")
+        log(f"ajastettu ajo klo {now:%H:%M} -> {mode} (release {tag} puuttuu)")
         return mode, now
     if requested in ("aamu", "ilta"):
         return requested, now
@@ -114,9 +121,20 @@ def main() -> int:
     ap.add_argument("--mode", choices=["auto", "aamu", "ilta"], default="auto")
     ap.add_argument("--force", action="store_true", help="aja myös ajastetun aikaikkunan ulkopuolella")
     ap.add_argument("--build-dir", type=Path, default=ROOT / "build")
+    ap.add_argument(
+        "--check", action="store_true",
+        help="vain päätös: kirjoittaa outputs skip/mode ja poistuu (ei riippuvuuksia)",
+    )
     args = ap.parse_args()
 
     mode, now = decide_mode(args.mode, args.force)
+    if args.check:
+        set_output(
+            skip="true" if mode is None else "false",
+            mode=mode or "",
+            date=now.date().isoformat(),
+        )
+        return 0
     if mode is None:
         set_output(skip="true")
         return 0

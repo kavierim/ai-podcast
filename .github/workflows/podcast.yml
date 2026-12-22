@@ -2,21 +2,15 @@ name: AI-podcast
 
 on:
   schedule:
-    # Morning: 03:58 & 04:58 UTC -> 06:58 Helsinki (winter 05:58 on the first one),
-    #   plus a safety net at 09:15 UTC (11:15/12:15 Helsinki) in case GitHub delays or
-    #   drops the early crons.
-    # Afternoon: 12:45 & 13:45 UTC -> 15:45 Helsinki, plus a safety net at 15:15 UTC
-    #   (17:15/18:15 Helsinki).
-    #   Off the top of the hour on purpose: GitHub Actions' scheduler is congested at :00.
-    # scripts/make_episode.py picks the slot by Helsinki clock (before 14:30 = aamu,
-    # later = ilta) and skips when that release already exists, so exactly one episode
-    # per slot is published year round and late runs still fill a missing episode.
-    - cron: '58 3 * * *'
-    - cron: '58 4 * * *'
-    - cron: '15 9 * * *'
-    - cron: '45 12 * * *'
-    - cron: '45 13 * * *'
-    - cron: '15 15 * * *'
+    # Every 30 minutes, all day: GitHub's scheduler can delay a cron by several hours or
+    # drop it (seen 21.-22.12.2026: the 03:58/04:58 UTC crons fired ~7.5 h late or not at
+    # all), so a sparse schedule cannot be trusted. With the grid, some run always lands
+    # just after a slot opens, and the workflow heals itself: a failed or missing slot is
+    # retried by the next run half an hour later.
+    # scripts/make_episode.py decides what to do by the Helsinki clock: 06:30-14:29 ->
+    # aamu, 14:30-21:00 -> ilta, and it exits immediately when that date+slot release
+    # already exists (so ~46 of the 48 daily runs are cheap no-ops).
+    - cron: '*/30 * * * *'
   workflow_dispatch:
     inputs:
       mode:
@@ -55,33 +49,44 @@ jobs:
         with:
           fetch-depth: 0
 
+      - name: Esitarkistus - tarvitaanko jaksoa?
+        id: pre
+        run: |
+          set -euo pipefail
+          ARGS="--check --mode ${MODE:-auto}"
+          if [ "${FORCE:-false}" = "true" ] && [ "${GITHUB_EVENT_NAME}" = "workflow_dispatch" ]; then
+            ARGS="${ARGS} --force"
+          fi
+          python3 scripts/make_episode.py ${ARGS}
+        env:
+          MODE: ${{ inputs.mode }}
+          FORCE: ${{ inputs.force }}
+
       - name: Setup Python
+        if: steps.pre.outputs.skip != 'true'
         uses: actions/setup-python@v5
         with:
           python-version: '3.12'
           cache: pip
 
       - name: Asenna riippuvuudet
+        if: steps.pre.outputs.skip != 'true'
         run: |
           command -v ffmpeg >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
           python -m pip install -q -r requirements.txt
 
       - name: Rakenna jakso (teksti -> puhe -> musiikki)
         id: build
+        if: steps.pre.outputs.skip != 'true'
         run: |
           set -euo pipefail
-          ARGS=""
-          if [ "${GITHUB_EVENT_NAME}" = "workflow_dispatch" ]; then
-            ARGS="--mode ${MODE:-auto}"
-            if [ "${FORCE:-true}" = "true" ]; then ARGS="${ARGS} --force"; fi
-          fi
-          python scripts/make_episode.py ${ARGS}
+          python scripts/make_episode.py --mode "${{ steps.pre.outputs.mode }}" --force
         env:
           MODE: ${{ inputs.mode }}
           FORCE: ${{ inputs.force }}
 
       - name: Tallenna aihehistoria repoon
-        if: steps.build.outputs.skip != 'true'
+        if: steps.build.outcome == 'success'
         run: |
           set -euo pipefail
           git config user.name "github-actions[bot]"
@@ -99,7 +104,7 @@ jobs:
           MODE_NAME: ${{ steps.build.outputs.mode }}
 
       - name: Julkaise GitHub release
-        if: steps.build.outputs.skip != 'true'
+        if: steps.build.outcome == 'success'
         env:
           TAG: ${{ steps.build.outputs.tag }}
           TITLE: ${{ steps.build.outputs.title }}
