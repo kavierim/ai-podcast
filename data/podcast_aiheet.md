@@ -495,3 +495,12 @@ Jokainen jakso lisää tänne päivämäärän ja yhden rivin per juttu. Ennen a
 - Science Breakthrough of the Year 2026: tekoälyn vaikutus matematiikkaan ja varoitus vaikeasti luettavista todistuksista, AAAS / Science, EurekAlert!
 - Reaaliaikainen 3D-hologrammiviestintä suoralla aaltorintaman mittauksella (28 kuvaa/s, 50 ms viive), YongKeun Park / KAIST, Opto-Electronic Advances / ScienceDaily
 - Bakteereilla toimiva elävä tietokone mikrokanavaverkostossa ja automaattisella kuva-analyysillä, Dan Nicolau / McGill University, Microsystems / ScienceDaily
+## 2026-12-23
+- OpenAI veti 23.12. GPT-5.6 Solin pois Chatista ja Solin ja Terran pois Workista ja Codexista, keskustelut siirtyvät malleihin GPT-6.2 Sol ja GPT-6.1 Terra, krediittikulut -60–80 %, Data Studios
+- Microsoft lopetti 23.12. Copilot Studion vanhan agenttien käyttöönoton: estosäännöt eivät siirry ja agentit putoavat Defenderissä valvontatilaan ilman uusia sääntöjä, CIO Monitor
+- arXiv 2612.31382 (Luan, Li, Bu): tekoälyavusteiset vertaisarvioinnit parantavat arvioita mutta lisäävät aluevastaavien työtä, pieni määrä riippumatonta ihmisarviointia poistaa lisäkuorman, arXiv
+- Valkoisen talon Super Intelligence Force -muistio 22.12.: nykyiset liittovaltion lait kattavat tekoälyhaitat, 12 toimenpidettä oikeusministeriölle, virastoja kehotetaan tarmokkaaseen täytäntöönpanoon, iHeart / AP
+- Reuters 22.12.: Microsoft, Anthropic, OpenAI, Meta ja Google ehdottavat pakollisia turvallisuustestejä, uusia valvontaelimiä ja julkaisurajoituksia vaarallisille malleille, Reuters
+- Kiina varoitti 22.12. Yhdysvaltoja tekoälyn "piiriverhosta" kongressin hyväksyttyä tiukimmat siruvientirajoitukset, Trumpin ja Xin aselepo päättymässä, Bloomberg
+- Kauppaministeriö viimeistelee sääntöä, joka estäisi kiinalaisia yhtiöitä käyttämästä Yhdysvaltain datakeskusten tekoälylaskentaa etänä, luonnos OMB:ssa 16.12., Bloomberg / TokenPost
+- The Browser Company sulki Arc-selaimen 22.12. ja ohjasi käyttäjät Dia-tekoälyselaimeen, TechCrunch
