@@ -152,13 +152,13 @@ def main() -> int:
         sys.executable, str(SCRIPTS / "antigravity_teksti.py"),
         "--outdir", str(outdir),
         "--aiheet", str(AIHEET),
-        "--timeout", "900",
+        "--timeout", "2400",
     ]
     if mode == "ilta":
         text_cmd.append("--iltapaiva")
     rc = 1
     for attempt in (1, 2):
-        rc = run(text_cmd, log_path=outdir / "text.log")
+        rc = run(text_cmd, log_path=outdir / "text.log", timeout=2700)
         if rc == 0:
             break
         log(f"tekstin luonti epäonnistui (rc={rc}, yritys {attempt}/2)")
