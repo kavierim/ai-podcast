@@ -504,3 +504,12 @@ Jokainen jakso lisää tänne päivämäärän ja yhden rivin per juttu. Ennen a
 - Kiina varoitti 22.12. Yhdysvaltoja tekoälyn "piiriverhosta" kongressin hyväksyttyä tiukimmat siruvientirajoitukset, Trumpin ja Xin aselepo päättymässä, Bloomberg
 - Kauppaministeriö viimeistelee sääntöä, joka estäisi kiinalaisia yhtiöitä käyttämästä Yhdysvaltain datakeskusten tekoälylaskentaa etänä, luonnos OMB:ssa 16.12., Bloomberg / TokenPost
 - The Browser Company sulki Arc-selaimen 22.12. ja ohjasi käyttäjät Dia-tekoälyselaimeen, TechCrunch
+## 2026-12-23 (iltapäivä)
+- SciDet-Bench-vertailu: vain 3/27 tekoälytekstin tunnistinta ylitti 50 % tieteellisessä tekstissä, inhimillistäjät romahduttivat tarkkuuden, Beihangin yliopisto ja SpeedAI, arXiv / Emergent
+- Peptide Predictor -tekoälyalgoritmi löysi luonnolliset BRP- ja BRP3-peptidit mahdollisiksi Ozempic-vaihtoehdoiksi eläinkokeissa, Stanford Medicine ja Kööpenhaminan yliopisto, ScienceDaily / Nature / Cell
+- Alle minuutissa toimiva agenttipohjainen puheseulonta Alzheimerin ja dementian varhaisiin merkkeihin, Hui Yang ja Kevin Mekulu, Penn State / ScienceDaily
+- LLScenes: 2 000 muokattavaa Blender-3D-kohtausta GPT-6.3 Astra -koodausagentilla (~10 $/kpl), UC Irvine, UC San Diego ja UPenn, Emergent / arXiv
+- CommonTraces: joukkoistettu CC0-aineisto oikeiden koodausagenttien lokeista avoimien mallien kehitykseen, Hacker News / commontraces.org
+- GenOffice: maksuton Apache-2.0-lisensoitu tekoälytoimistosarja (.docx/.xlsx/.pptx/PDF) Rust-moottorilla, CLI:llä ja MCP-tuella, genspark-ai, GitHub
+- MiniSkydive ja Skydive-Arena: avoin kaksisuuntainen työpöytäagentti (47,5 % OSWorld-Verified, DeepSeek V4.1 Flash) ja 13 tehtävän selaintesti, Nanjingin yliopisto (MiG), arXiv / explainx.ai
+- Hugging Face Local LLM Leaderboard -esiversio: pakattujen paikallismallien vertailu 12 000 GPU-tunnilla, Niels Rogge / Hugging Face, Emergent
