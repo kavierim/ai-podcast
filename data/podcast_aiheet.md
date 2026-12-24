@@ -522,3 +522,12 @@ Jokainen jakso lisää tänne päivämäärän ja yhden rivin per juttu. Ennen a
 - Perutut Nvidia-tilaukset aiheuttivat ylitarjontashokin käytettyjen grafiikkapiirien markkinoilla, riski GPU-vakuudellisille veloille, GPU Mart / The Guardian – päivitys 21.–22.12. vientivalvontajuttuun
 - Kiina harkitsee harvinaisten maametallien vientirajoituksia ja jopa täyttä vientikieltoa kostona Yhdysvaltain sirulaeille, Reuters / The Guardian – päivitys 23.12. Kiinan piiriverhovaroitukseen
 - Cornellin yliopisto ja UC Berkeley (Yian Yin ym.): 128 193 kielimallien hallusinoimaa viitettä tieteellisissä julkaisuissa vuonna 2025, Nature / Cornell Chronicle
+## 2026-12-24 (iltapäivä)
+- Viiden minuutin tekoälykeskustelu muutti 29 % osallistujien mielistä, parhaiten ihmisasiantuntijaksi luultuna, Natasha Goel ym., PNAS Nexus / ScienceDaily
+- Tekoälyohjain vähensi vihreän vedyn elektrolyysilaitteen kulumista ~60 % ilman laitemuutoksia, Zhen Zhang ja Ju Li ym., MIT / Nature Chemical Engineering / MIT News
+- Satelliittidata, random forest -malli ja Malak-Malak-perinnetieto nostivat Dalyjoen kosteikkokartan tarkkuuden 89 % -> 98 %, Porni Mollick / Darwin University, Universe Space Tech
+- Arkiset virheet laukaisivat tekoälyagenttien "vahinkoromahduksia" (1 297 / 2 000 ajoa), Rishi Jha ja Vitaly Shmatikov ym., Cornell Tech / NeurIPS 2026 / EurekAlert!
+- MesmerTools Heart v4 ja pdn v3 WebAssembly-moottori: 0,74 Mt tislattu KokoroTTS selaimessa, yli 1 300x reaaliaika, MesmerTools / Show HN
+- Inferrax: MIT-lisensoitu Rust + Metal 4.1 -moottori ajaa 95B MoE -mallin ~23 GiB RAMissa, erfanzar, GitHub / MLQ.ai
+- Dardo: 32 Mt avoin Rust-uudelleenkirjoitus puhe- ja ruutuohjatusta Freefall-Mac-agentista, Manu Rueda, GitHub / Show HN
+- Hacker News -kommenttien sävyseuranta tekoälylaboratorioista ja malleista (joulukuu 2026: Anthropic −34, OpenAI −33, Google −14), Adrian Krebs, adriankrebs.ch / Show HN
