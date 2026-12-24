@@ -513,3 +513,12 @@ Jokainen jakso lisää tänne päivämäärän ja yhden rivin per juttu. Ennen a
 - GenOffice: maksuton Apache-2.0-lisensoitu tekoälytoimistosarja (.docx/.xlsx/.pptx/PDF) Rust-moottorilla, CLI:llä ja MCP-tuella, genspark-ai, GitHub
 - MiniSkydive ja Skydive-Arena: avoin kaksisuuntainen työpöytäagentti (47,5 % OSWorld-Verified, DeepSeek V4.1 Flash) ja 13 tehtävän selaintesti, Nanjingin yliopisto (MiG), arXiv / explainx.ai
 - Hugging Face Local LLM Leaderboard -esiversio: pakattujen paikallismallien vertailu 12 000 GPU-tunnilla, Niels Rogge / Hugging Face, Emergent
+## 2026-12-24
+- METR:n arviointi Anthropicissa: 3 % agenttien ohjeista ihmisiltä, 45 % muilta agenteilta, 85 % valvontatestin 861 yrityksestä ei estetty, 100 milj. $ API-tokeneita, TechCrunch
+- OpenAI:n Sam Altman ehdotti uutta liittovaltion virastoa valvomaan huippumalleja ja asettamaan rajoja tekoälyn älykkyydelle suhteessa ihmisiin, TechCrunch
+- Cloudflare REACT -hyökkäysvastepyyntöjen +3 000 % kasvu joulukuussa autonomisten tekoälyhyökkäysten vuoksi, kohdistuu testiympäristöihin, TechCrunch
+- Palo Alto Networks ostaa israelilaisen Terra Securityn (Calcalistin mukaan 550 milj. $), agentit ja ihmiset simuloivat hyökkäyksiä, TechCrunch
+- Eläkeyhtiö Fidelity Internationalin asiakastietoja (nimet, sähköpostit, syntymäajat, postinumerot) varastettiin kyberhyökkäyksessä, Britannia, The Guardian
+- Perutut Nvidia-tilaukset aiheuttivat ylitarjontashokin käytettyjen grafiikkapiirien markkinoilla, riski GPU-vakuudellisille veloille, GPU Mart / The Guardian – päivitys 21.–22.12. vientivalvontajuttuun
+- Kiina harkitsee harvinaisten maametallien vientirajoituksia ja jopa täyttä vientikieltoa kostona Yhdysvaltain sirulaeille, Reuters / The Guardian – päivitys 23.12. Kiinan piiriverhovaroitukseen
+- Cornellin yliopisto ja UC Berkeley (Yian Yin ym.): 128 193 kielimallien hallusinoimaa viitettä tieteellisissä julkaisuissa vuonna 2025, Nature / Cornell Chronicle
