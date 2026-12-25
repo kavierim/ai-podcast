@@ -193,14 +193,14 @@ Tehtävä:
 Käsikirjoituksen rakenne, tässä järjestyksessä:
 - Lyhyt tervehdys (hyvää huomenta, tervetuloa päivän tekoälyuutisten pariin).
 - Heti perään yksi yllättävä, tarkka yksityiskohta, joka avaa päivän teeman. Älä luettele kaikkia juttuja listana.
-- Sitten 6–8 uutista, kussakin riittävä tausta jotta kuulija ymmärtää, miksi asia merkitsee. Erota jutut tarvittaessa merkillä <short pause>. Käytä tätä merkkiä korkeintaan satunnaisesti, älä joka virkkeen jälkeen.
+- Sitten 6–8 uutista, kussakin riittävä tausta jotta kuulija ymmärtää, miksi asia merkitsee. Erota jutut tarvittaessa merkillä ... (kolme pistettä). Käytä tätä merkkiä korkeintaan satunnaisesti, älä joka virkkeen jälkeen.
 - Lopuksi yksi avoin kysymys kuulijoille.
 - Lämmin, lyhyt päätös (kiitos kuuntelemisesta, palataan huomenna).
 
 Puhuttavan tekstin muoto:
 - Tavoite 1180–1230 sanaa. Ehdoton yläraja 1260 sanaa. Alle 1000 on liian lyhyt.
 - Pelkkää sujuvaa, puhuttua yleiskieltä. Ei otsikoita, ei ranskalaisia viivoja, ei numeroituja listoja, ei URL-osoitteita, ei markdownia, ei emojia.
-- Älä käytä erikoismerkkejä. Älä käytä muita äänitageja kuin satunnainen <short pause>.
+- Älä käytä erikoismerkkejä. Älä käytä muita äänitageja tai taukotunnisteita; käytä tarvittaessa vain satunnaista ... merkintää.
 - Numerot ja vuosiluvut kirjoitetaan kirjaimin (esimerkiksi kaksitoistatuhatta euroa, vuonna kaksituhatta kaksikymmentäkuusi). Tunnetut erisnimet saa jättää entiselleen.
 - Lyhenteet avataan puheeseen (tekoäly, ei AI; Yhdysvallat, ei USA), paitsi jos lyhenne on vakiintunut erisnimi.
 - Lähde voidaan mainita puheessa luonnollisesti (Reutersin mukaan, TechCrunch kertoo), mutta ei linkkinä.
@@ -248,14 +248,14 @@ Tehtävä:
 Käsikirjoituksen rakenne, tässä järjestyksessä:
 - Lyhyt tervehdys iltapäivän kuulijoille (hyvää iltapäivää, tervetuloa iltapäivän tekoälypodcastiin, jossa katsotaan pienempiä ja mielenkiintoisia projekteja sekä uusia asioita, joita tekoälyllä on saatu aikaan).
 - Heti perään yksi yllättävä, tarkka yksityiskohta, joka avaa jakson teeman. Älä luettele kaikkia juttuja listana.
-- Sitten 6–8 projektia tai juttua, kussakin riittävä tausta jotta kuulija ymmärtää, mitä projekti tekee ja miksi se on kiinnostava. Erota jutut tarvittaessa merkillä <short pause>. Käytä tätä merkkiä korkeintaan satunnaisesti, älä joka virkkeen jälkeen.
+- Sitten 6–8 projektia tai juttua, kussakin riittävä tausta jotta kuulija ymmärtää, mitä projekti tekee ja miksi se on kiinnostava. Erota jutut tarvittaessa merkillä ... (kolme pistettä). Käytä tätä merkkiä korkeintaan satunnaisesti, älä joka virkkeen jälkeen.
 - Lopuksi yksi avoin kysymys kuulijoille.
 - Lämmin, lyhyt päätös (kiitos kuuntelemisesta, palataan taas huomenna).
 
 Puhuttavan tekstin muoto:
 - Tavoite 1180–1230 sanaa. Ehdoton yläraja 1260 sanaa. Alle 1000 on liian lyhyt.
 - Pelkkää sujuvaa, puhuttua yleiskieltä. Ei otsikoita, ei ranskalaisia viivoja, ei numeroituja listoja, ei URL-osoitteita, ei markdownia, ei emojia.
-- Älä käytä erikoismerkkejä. Älä käytä muita äänitageja kuin satunnainen <short pause>.
+- Älä käytä erikoismerkkejä. Älä käytä muita äänitageja tai taukotunnisteita; käytä tarvittaessa vain satunnaista ... merkintää.
 - Numerot ja vuosiluvut kirjoitetaan kirjaimin (esimerkiksi kaksitoistatuhatta euroa, vuonna kaksituhatta kaksikymmentäkuusi). Tunnetut erisnimet ja projektien nimet saa jättää entiselleen.
 - Lyhenteet avataan puheeseen (tekoäly, ei AI; Yhdysvallat, ei USA), paitsi jos lyhenne on vakiintunut erisnimi.
 - Lähde voidaan mainita puheessa luonnollisesti (projektin blogin mukaan, Hacker Newsissa kerrottiin), mutta ei linkkinä.
@@ -321,6 +321,7 @@ def parse_agent_output(raw: str) -> tuple[str, str, str]:
 
 def normalize_podcast(text: str) -> str:
     t = text.replace("\r\n", "\n").replace("\r", "\n").strip()
+    t = re.sub(r"<\s*short\s+pause\s*>", "...", t, flags=re.IGNORECASE)
     t = re.sub(r"\n{3,}", "\n\n", t)
     return t
 

@@ -76,12 +76,21 @@ def split_into_chunks(text: str, max_chars: int = DEFAULT_MAX_CHARS) -> list[str
     """Split text at sentence boundaries into chunks of at most ~max_chars."""
     units: list[str] = []
     for para in re.split(r"\n+", text):
-        para = para.strip()
+        para = re.sub(r"<\s*short\s+pause\s*>", "...", para, flags=re.IGNORECASE).strip()
         if not para:
+            continue
+        # Merge standalone ellipsis pauses onto the previous unit instead of sending an isolated "..." chunk.
+        if re.fullmatch(r"[.…\s]+", para):
+            if units and not units[-1].rstrip().endswith(("...", "…")):
+                units[-1] = f"{units[-1].rstrip()} ..."
             continue
         for sent in re.split(r"(?<=[.!?…])\s+", para):
             sent = sent.strip()
             if not sent:
+                continue
+            if re.fullmatch(r"[.…\s]+", sent):
+                if units and not units[-1].rstrip().endswith(("...", "…")):
+                    units[-1] = f"{units[-1].rstrip()} ..."
                 continue
             if len(sent) <= max_chars:
                 units.append(sent)
@@ -240,7 +249,12 @@ def main() -> int:
     if not key:
         log("GEMINI_API_KEY puuttuu")
         return 2
-    text = args.text_file.read_text(encoding="utf-8").strip()
+    text = re.sub(
+        r"<\s*short\s+pause\s*>",
+        "...",
+        args.text_file.read_text(encoding="utf-8"),
+        flags=re.IGNORECASE,
+    ).strip()
     if not text:
         log(f"tyhjä teksti: {args.text_file}")
         return 2
