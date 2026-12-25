@@ -133,7 +133,17 @@
 
     /* Intro / Hero */
     .hero {
-      padding: 2.5rem 0 1.4rem;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 340px;
+      gap: 1.5rem 2rem;
+      align-items: center;
+      padding: 2.3rem 0 1.2rem;
+    }
+
+    .hero-art {
+      display: block;
+      width: 100%;
+      height: auto;
     }
 
     h1 {
@@ -513,7 +523,14 @@
 
     @media (max-width: 680px) {
       .hero {
-        padding: 2rem 0 1.2rem;
+        grid-template-columns: 1fr;
+        gap: 1.25rem;
+        padding: 1.8rem 0 1.1rem;
+      }
+
+      .hero-art {
+        max-width: 340px;
+        order: -1;
       }
 
       .episode {
@@ -552,15 +569,18 @@
 
     <main id="top">
       <div class="hero">
-        <h1>AI-podcast</h1>
-        <p class="role">Päivittäinen tekoälykatsaus · klo 7.00 &amp; 15.45</p>
-        <p class="intro">
-          Aamuisin tuoreimmat tekoäly- ja teknologiauutiset, iltapäivisin kiinnostavia projekteja ja oivalluksia alalta.
-          Jokaiseen jaksoon kuuluu tiivis lähdeyhteenveto ja luettu käsikirjoitus.
-        </p>
-        <p class="motto">
-          Koottu, luettu ja julkaistu automaattisesti tekoälyllä — kahdesti päivässä.
-        </p>
+        <div>
+          <h1>AI-podcast</h1>
+          <p class="role">Päivittäinen tekoälykatsaus · klo 7.00 &amp; 15.45</p>
+          <p class="intro">
+            Aamuisin tuoreimmat tekoäly- ja teknologiauutiset, iltapäivisin kiinnostavia projekteja ja oivalluksia alalta.
+            Jokaiseen jaksoon kuuluu tiivis lähdeyhteenveto ja luettu käsikirjoitus.
+          </p>
+          <p class="motto">
+            Koottu, luettu ja julkaistu automaattisesti tekoälyllä — kahdesti päivässä.
+          </p>
+        </div>
+        <img class="hero-art" src="assets/host-hero.png" width="960" height="640" alt="Pohjoismainen muste- ja vesivärikuva AI-podcastin juontajasta mikrofonin äärellä">
       </div>
 
       <section id="latest-section" hidden aria-label="Uusin jakso">
