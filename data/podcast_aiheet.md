@@ -531,3 +531,12 @@ Jokainen jakso lisää tänne päivämäärän ja yhden rivin per juttu. Ennen a
 - Inferrax: MIT-lisensoitu Rust + Metal 4.1 -moottori ajaa 95B MoE -mallin ~23 GiB RAMissa, erfanzar, GitHub / MLQ.ai
 - Dardo: 32 Mt avoin Rust-uudelleenkirjoitus puhe- ja ruutuohjatusta Freefall-Mac-agentista, Manu Rueda, GitHub / Show HN
 - Hacker News -kommenttien sävyseuranta tekoälylaboratorioista ja malleista (joulukuu 2026: Anthropic −34, OpenAI −33, Google −14), Adrian Krebs, adriankrebs.ch / Show HN
+## 2026-12-25
+- Alankomaiden käräjäoikeus kielsi Metan älysilmälasien myynnin Alankomaissa ja niiden tallenteiden käytön tekoälykoulutukseen, sakko satatuhatta euroa päivässä (TechCrunch)
+- Oikeusasiakirja: akateemiset kustantajat pyysivät Metalta 55 ja 45 milj. dollaria kirjojensa lisensoinnista, Project Vellumin budjetti 450 milj. dollaria (CASRAI / Politico)
+- Nightingale ja ex-anthropicilainen Shaya Zarkesh kutsuivat laboratoriot joulupäivän taukoon, Anthropic lykkäsi seuraavan mallinsa esikoulutusta (Nightingale / India Today)
+- Elon Musk: Grok 4.8 ensi viikolla, Grok 4.9 kolmen-neljän viikon päästä, 3,6 biljoonan parametrin silmukkamallin koulutus alkoi jouluaattona (OfficeChai)
+- Tencent Hy4.1 flash avoimilla painoilla: 220 mrd parametria, 12 mrd aktiivista, miljoonan merkin konteksti, 74,9 % OSWorld 2.1 (TestingCatalog / Hugging Face)
+- CISA lisäsi ServiceNow AI Platformin haavoittuvuuden KEV-luetteloon, korjaus ja forensinen tutkinta 25.12. mennessä (CISA / Decryption Digest)
+- Nature: Googlen tekoäly tunnisti älykellon antureista kohonneen verenpaineen 196 osallistujan tutkimuksessa (Nature)
+- Luca Guadagninon OpenAI-elokuva Artificial ensi-illassa Yhdysvalloissa 25.12., pääosassa Andrew Garfield (Deadline)
