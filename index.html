@@ -1,140 +1,1024 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fi">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tekoälypodcast — AI-podcast</title>
-<meta name="description" content="Suomenkielinen tekoälyuutispodcast: aamu- ja iltapäiväjaksot automaattisesti GitHub Actionsilla.">
-<style>
-  :root {
-    --bg: #0b0f14; --card: #131a22; --card2: #18222d; --text: #e8eef5; --muted: #93a4b8;
-    --accent: #5eead4; --accent2: #818cf8; --border: #22303f;
-  }
-  * { box-sizing: border-box; }
-  html { color-scheme: dark; }
-  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-         background: radial-gradient(1200px 600px at 20% -10%, #12303a 0%, var(--bg) 55%) no-repeat, var(--bg);
-         color: var(--text); line-height: 1.55; }
-  .wrap { max-width: 860px; margin: 0 auto; padding: 32px 18px 64px; }
-  header.top { display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px 18px; margin-bottom: 8px; }
-  h1 { margin: 0; font-size: clamp(1.6rem, 4vw, 2.3rem); letter-spacing: -0.02em; }
-  h1 .dot { color: var(--accent); }
-  nav { margin-left: auto; display: flex; gap: 14px; flex-wrap: wrap; font-size: 0.92rem; }
-  nav a { color: var(--accent); text-decoration: none; }
-  nav a:hover { text-decoration: underline; }
-  .lede { color: var(--muted); margin: 6px 0 26px; max-width: 62ch; font-size: 0.98rem; }
-  .episode { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 18px 18px 14px; margin: 0 0 18px; }
-  .ep-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 8px; }
-  .ep-title { font-weight: 650; font-size: 1.08rem; }
-  .badge { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em; padding: 2px 8px; border-radius: 999px;
-           border: 1px solid var(--border); color: var(--muted); }
-  .badge.aamu { color: #5eead4; border-color: #1f5f57; background: #0c2320; }
-  .badge.ilta { color: #a5b4fc; border-color: #383f80; background: #131530; }
-  audio { width: 100%; height: 40px; margin: 6px 0 6px; }
-  .links { display: flex; gap: 14px; flex-wrap: wrap; font-size: 0.88rem; margin-bottom: 4px; }
-  .links a { color: var(--muted); text-decoration: none; border-bottom: 1px dotted #3b4b5e; }
-  .links a:hover { color: var(--text); }
-  details summary { cursor: pointer; color: var(--muted); font-size: 0.9rem; margin-top: 4px; }
-  details .body { margin-top: 8px; font-size: 0.93rem; color: #cbd6e2; overflow-wrap: anywhere; }
-  details .body h3 { font-size: 0.95rem; margin: 0 0 6px; }
-  details .body ul { margin: 4px 0 0; padding-left: 20px; }
-  details .body li { margin: 4px 0; }
-  details .body a { color: var(--accent); }
-  .empty, .error { color: var(--muted); padding: 28px 6px; }
-  footer { color: #6b7d92; font-size: 0.8rem; margin-top: 36px; border-top: 1px solid var(--border); padding-top: 14px; }
-  footer a { color: #8fa6bd; }
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI-podcast — kavierim</title>
+  <meta name="description" content="Päivittäinen suomenkielinen tekoälypodcast: aamuisin uutiskatsaus, iltapäivisin kiinnostavia projekteja ja oivalluksia.">
+  <meta name="author" content="Kari Vierimaa">
+  <meta name="theme-color" content="#f5f2eb">
+  <link rel="canonical" href="https://kavierim.github.io/ai-podcast/">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="alternate" type="application/atom+xml" title="AI-podcast (RSS / Atom)" href="https://github.com/kavierim/ai-podcast/releases.atom">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="AI-podcast — kavierim">
+  <meta property="og:description" content="Päivittäinen suomenkielinen tekoälypodcast: aamuisin uutiset klo 7.00, iltapäivisin projektit ja oivallukset klo 15.45.">
+  <meta property="og:url" content="https://kavierim.github.io/ai-podcast/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:creator" content="@kavierim">
+
+  <style>
+    :root {
+      --paper: #f5f2eb;
+      --ink: #171b1e;
+      --ink-soft: #434c52;
+      --ink-muted: #6e777d;
+      --rule: rgba(23, 27, 30, 0.14);
+      --rule-strong: rgba(23, 27, 30, 0.34);
+      --accent: #1e4b52;
+      --rust: #9b522c;
+      --serif: 'Newsreader', Georgia, 'Times New Roman', serif;
+      --sans: 'IBM Plex Sans', system-ui, -apple-system, sans-serif;
+      --mono: 'IBM Plex Mono', ui-monospace, monospace;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+
+    html {
+      color-scheme: light;
+      background: var(--paper);
+      color: var(--ink);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      font-size: 16px;
+      line-height: 1.58;
+      background: var(--paper);
+      overflow-x: hidden;
+    }
+
+    #topo-bg {
+      position: fixed;
+      inset: -12px;
+      width: calc(100% + 24px);
+      height: calc(100% + 24px);
+      pointer-events: none;
+      z-index: 0;
+      filter: blur(2.2px);
+      opacity: 0.72;
+      -webkit-mask-image: radial-gradient(ellipse 58% 68% at 50% 50%, rgba(0, 0, 0, 0.32) 0%, rgba(0, 0, 0, 0.95) 100%);
+      mask-image: radial-gradient(ellipse 58% 68% at 50% 50%, rgba(0, 0, 0, 0.32) 0%, rgba(0, 0, 0, 0.95) 100%);
+    }
+
+    .page {
+      position: relative;
+      z-index: 1;
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 0 1.5rem 4rem;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* Header */
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.6rem 1rem;
+      padding: 2rem 0 1.25rem;
+      border-bottom: 1px solid var(--rule);
+      font-size: 0.88rem;
+    }
+
+    .site-id {
+      font-family: var(--mono);
+      font-size: 0.82rem;
+      color: var(--ink-soft);
+      letter-spacing: 0.01em;
+    }
+
+    .site-id a:hover {
+      color: var(--accent);
+    }
+
+    .site-id .crumb {
+      color: var(--rule-strong);
+      margin: 0 0.4rem;
+    }
+
+    .site-id .here {
+      color: var(--ink);
+      font-weight: 500;
+    }
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.25rem;
+      color: var(--ink-soft);
+    }
+
+    nav a {
+      border-bottom: 1px solid transparent;
+      padding-bottom: 1px;
+    }
+
+    nav a:hover {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+    }
+
+    /* Intro / Hero */
+    .hero {
+      padding: 2.5rem 0 1.4rem;
+    }
+
+    h1 {
+      margin: 0 0 0.45rem;
+      font-family: var(--mono);
+      font-size: clamp(1.35rem, 2.6vw, 1.75rem);
+      font-weight: 500;
+      line-height: 1.2;
+      letter-spacing: -0.015em;
+    }
+
+    .role {
+      margin: 0 0 1.2rem;
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      color: var(--accent);
+      letter-spacing: 0.01em;
+    }
+
+    .intro {
+      margin: 0 0 0.9rem;
+      color: var(--ink-soft);
+      font-size: 1rem;
+      max-width: 60ch;
+    }
+
+    .motto {
+      margin: 0;
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 0.98rem;
+      color: var(--ink-muted);
+      max-width: 58ch;
+    }
+
+    /* Section headings */
+    section {
+      padding: 2rem 0 0;
+    }
+
+    .section-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.6rem 1.2rem;
+      margin-bottom: 0.85rem;
+    }
+
+    h2 {
+      margin: 0;
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink);
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 0.75rem 1.1rem;
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      color: var(--ink-muted);
+    }
+
+    .filters {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 0.85rem;
+    }
+
+    .filter-btn {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      color: var(--accent);
+      background: none;
+      border: 0;
+      border-bottom: 1px solid rgba(30, 75, 82, 0.28);
+      padding: 0 0 1px;
+      cursor: pointer;
+    }
+
+    .filter-btn:hover {
+      border-bottom-color: var(--accent);
+    }
+
+    .filter-btn.active {
+      color: var(--rust);
+      border-bottom-color: var(--rust);
+      font-weight: 500;
+    }
+
+    .search-input {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      color: var(--ink);
+      background: transparent;
+      border: 0;
+      border-bottom: 1px solid var(--rule-strong);
+      padding: 0 0 2px;
+      width: 148px;
+      outline: none;
+    }
+
+    .search-input::placeholder {
+      color: var(--ink-muted);
+    }
+
+    .search-input:focus {
+      border-bottom-color: var(--accent);
+    }
+
+    /* Episode ledger */
+    .episode-list {
+      border-top: 1px solid var(--rule);
+    }
+
+    .episode {
+      display: grid;
+      grid-template-columns: 132px minmax(0, 1fr);
+      gap: 0.5rem 1.5rem;
+      padding: 1.15rem 0;
+      border-bottom: 1px solid var(--rule);
+      align-items: start;
+    }
+
+    .episode.featured {
+      grid-template-columns: 1fr;
+      gap: 0.55rem;
+      padding: 1.25rem 0 1.3rem;
+      border-top: 1px solid var(--rule);
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .ep-aside {
+      display: flex;
+      flex-direction: column;
+      gap: 0.22rem;
+      padding-top: 0.22rem;
+      font-family: var(--mono);
+      font-size: 0.73rem;
+      color: var(--ink-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .featured-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 0.45rem 0.9rem;
+      font-family: var(--mono);
+      font-size: 0.73rem;
+      color: var(--ink-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .ep-kind {
+      font-size: 0.69rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .ep-kind.ilta {
+      color: var(--rust);
+    }
+
+    .ep-body {
+      min-width: 0;
+    }
+
+    .ep-title {
+      margin: 0;
+      font-family: var(--serif);
+      font-size: 1.22rem;
+      font-weight: 500;
+      line-height: 1.28;
+      color: var(--ink);
+    }
+
+    .episode.featured .ep-title {
+      font-size: clamp(1.32rem, 2.5vw, 1.58rem);
+    }
+
+    .ep-title a {
+      border-bottom: 1px solid transparent;
+      transition: color 0.12s ease, border-color 0.12s ease;
+    }
+
+    .ep-title a:hover {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+    }
+
+    audio {
+      display: block;
+      width: 100%;
+      height: 36px;
+      margin: 0.7rem 0 0.55rem;
+      opacity: 0.9;
+    }
+
+    .inline-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 0.15rem 0;
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      color: var(--ink-muted);
+      line-height: 1.65;
+    }
+
+    .inline-links a {
+      color: var(--accent);
+      border-bottom: 1px solid rgba(30, 75, 82, 0.28);
+    }
+
+    .inline-links a:hover {
+      border-bottom-color: var(--accent);
+    }
+
+    .sep {
+      margin: 0 0.45rem;
+      color: var(--rule-strong);
+      user-select: none;
+    }
+
+    /* Summary disclosures */
+    details.summary {
+      margin-top: 0.65rem;
+    }
+
+    details.summary summary {
+      cursor: pointer;
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 0.73rem;
+      color: var(--ink-soft);
+      list-style: none;
+      border-bottom: 1px dashed var(--rule-strong);
+      padding-bottom: 1px;
+    }
+
+    details.summary summary::-webkit-details-marker {
+      display: none;
+    }
+
+    details.summary summary::before {
+      content: '+ ';
+      color: var(--accent);
+    }
+
+    details.summary[open] summary::before {
+      content: '− ';
+      color: var(--rust);
+    }
+
+    details.summary summary:hover {
+      color: var(--ink);
+      border-bottom-color: var(--accent);
+    }
+
+    .summary-body {
+      margin-top: 0.7rem;
+      padding-top: 0.7rem;
+      border-top: 1px dashed var(--rule);
+      font-size: 0.91rem;
+      line-height: 1.55;
+      color: var(--ink-soft);
+      overflow-wrap: anywhere;
+    }
+
+    .summary-body h3 {
+      margin: 0 0 0.45rem;
+      font-family: var(--mono);
+      font-size: 0.73rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: var(--ink);
+    }
+
+    .summary-body p {
+      margin: 0 0 0.55rem;
+    }
+
+    .summary-body p:last-child {
+      margin-bottom: 0;
+    }
+
+    .summary-body ul {
+      margin: 0.25rem 0 0.55rem;
+      padding-left: 1.15rem;
+    }
+
+    .summary-body li {
+      margin: 0.38rem 0;
+    }
+
+    .summary-body strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .summary-body a {
+      color: var(--accent);
+      border-bottom: 1px solid rgba(30, 75, 82, 0.28);
+    }
+
+    .summary-body a:hover {
+      border-bottom-color: var(--accent);
+    }
+
+    .state-msg {
+      margin: 0;
+      padding: 1.6rem 0;
+      border-top: 1px solid var(--rule);
+      border-bottom: 1px solid var(--rule);
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+    }
+
+    .state-msg a {
+      color: var(--accent);
+      border-bottom: 1px solid rgba(30, 75, 82, 0.28);
+    }
+
+    .state-msg a:hover {
+      border-bottom-color: var(--accent);
+    }
+
+    /* Footer */
+    footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.75rem 1.5rem;
+      margin-top: 3rem;
+      padding-top: 1.4rem;
+      border-top: 1px solid var(--rule);
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+    }
+
+    footer a {
+      color: var(--accent);
+      border-bottom: 1px solid rgba(30, 75, 82, 0.22);
+    }
+
+    footer a:hover {
+      border-bottom-color: var(--accent);
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.95rem;
+      font-family: var(--mono);
+      font-size: 0.74rem;
+    }
+
+    .footer-links a {
+      color: var(--ink-muted);
+      border-bottom: 0;
+    }
+
+    .footer-links a:hover {
+      color: var(--accent);
+    }
+
+    @media (max-width: 680px) {
+      .hero {
+        padding: 2rem 0 1.2rem;
+      }
+
+      .episode {
+        grid-template-columns: 1fr;
+        gap: 0.35rem;
+      }
+
+      .ep-aside {
+        flex-direction: row;
+        align-items: baseline;
+        gap: 0.75rem;
+        padding-top: 0;
+      }
+
+      .search-input {
+        width: 100%;
+        max-width: 220px;
+      }
+    }
+  </style>
 </head>
 <body>
-<div class="wrap">
-  <header class="top">
-    <h1>Tekoälypodcast<span class="dot">.</span></h1>
-    <nav>
-      <a href="https://github.com/kavierim/ai-podcast/releases">Releaset</a>
-      <a href="https://github.com/kavierim/ai-podcast/releases.atom">RSS</a>
-      <a href="https://github.com/kavierim/ai-podcast">GitHub</a>
-    </nav>
-  </header>
-  <p class="lede">Suomenkielinen tekoälyuutispodcast: aamujakso klo 7 ja iltapäiväjakso klo 15.45. Käsikirjoituksen tutkii ja kirjoittaa Gemini Antigravity -agentti, äänen lukee Gemini 4 Live, ja jaksot julkaistaan automaattisesti GitHub Actionsilla tämän repon releaseina.</p>
-  <main id="list"><p class="empty">Ladataan jaksoja…</p></main>
-  <footer>
-    Jaksot: <a href="https://github.com/kavierim/ai-podcast/releases">github.com/kavierim/ai-podcast/releases</a> ·
-    Musiikki: Pumpupthemind, Calm Hi Tech (Pixabay Content License) ·
-    Aiheet: <a href="https://github.com/kavierim/ai-podcast/blob/main/data/podcast_aiheet.md">podcast_aiheet.md</a>
-  </footer>
-</div>
-<script>
-const REPO = "kavierim/ai-podcast";
-const API = `https://api.github.com/repos/${REPO}/releases?per_page=60`;
+  <canvas id="topo-bg" aria-hidden="true"></canvas>
+  <div class="page">
+    <header>
+      <div class="site-id">
+        <a href="https://kavierim.github.io/">kavierim.github.io</a><span class="crumb">/</span><span class="here">ai-podcast</span>
+      </div>
+      <nav aria-label="Päävalikko">
+        <a href="https://kavierim.github.io/">Etusivu</a>
+        <a href="https://github.com/kavierim/ai-podcast/releases">Releaset</a>
+        <a href="https://github.com/kavierim/ai-podcast/releases.atom">RSS</a>
+        <a href="https://github.com/kavierim/ai-podcast">GitHub</a>
+      </nav>
+    </header>
 
-function esc(s) {
-  return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-}
-function linkify(escaped) {
-  return escaped.replace(/(https?:\/\/[^\s<)]+)/g, '<a href="$1" target="_blank" rel="noopener">$1</a>');
-}
-function renderBody(md) {
-  const lines = (md || "").split(/\r?\n/);
-  let html = "", inList = false;
-  for (const raw of lines) {
-    const line = raw.trimEnd();
-    if (/^\s*-\s+/.test(line)) {
-      if (!inList) { html += "<ul>"; inList = true; }
-      html += "<li>" + linkify(esc(line.replace(/^\s*-\s+/, ""))) + "</li>";
-    } else {
-      if (inList) { html += "</ul>"; inList = false; }
-      if (/^##\s+/.test(line)) html += "<h3>" + esc(line.replace(/^##\s+/, "")) + "</h3>";
-      else if (line.trim()) html += "<p>" + linkify(esc(line)) + "</p>";
-    }
-  }
-  if (inList) html += "</ul>";
-  return html;
-}
-function fmtDate(iso) {
-  try {
-    return new Date(iso).toLocaleDateString("fi-FI", { day: "numeric", month: "long", year: "numeric" });
-  } catch (e) { return iso; }
-}
+    <main id="top">
+      <div class="hero">
+        <h1>AI-podcast</h1>
+        <p class="role">Päivittäinen tekoälykatsaus · klo 7.00 &amp; 15.45</p>
+        <p class="intro">
+          Aamuisin tuoreimmat tekoäly- ja teknologiauutiset, iltapäivisin kiinnostavia projekteja ja oivalluksia alalta.
+          Jokaiseen jaksoon kuuluu tiivis lähdeyhteenveto ja luettu käsikirjoitus.
+        </p>
+        <p class="motto">
+          Koottu, luettu ja julkaistu automaattisesti tekoälyllä — kahdesti päivässä.
+        </p>
+      </div>
 
-async function load() {
-  const list = document.getElementById("list");
-  try {
-    const res = await fetch(API, { headers: { Accept: "application/vnd.github+json" } });
-    if (!res.ok) throw new Error(`GitHub API ${res.status}`);
-    const releases = (await res.json()).filter(r => !r.draft);
-    if (!releases.length) {
-      list.innerHTML = '<p class="empty">Ei vielä julkaistuja jaksoja.</p>';
-      return;
-    }
-    list.innerHTML = releases.map(r => {
-      const assets = r.assets || [];
-      const mp3 = assets.find(a => a.name.endsWith(".mp3"));
-      const md = assets.find(a => a.name.endsWith(".md"));
-      const txt = assets.find(a => a.name.endsWith(".txt"));
-      const mode = /ilta/i.test(r.tag_name) ? "ilta" : "aamu";
-      const date = fmtDate(r.published_at || r.created_at);
-      const links = [];
-      if (mp3) links.push(`<a href="${esc(mp3.browser_download_url)}" download>Lataa MP3 (${(mp3.size/1048576).toFixed(1)} Mt)</a>`);
-      if (md) links.push(`<a href="${esc(md.browser_download_url)}">Yhteenveto (md)</a>`);
-      if (txt) links.push(`<a href="${esc(txt.browser_download_url)}">Käsikirjoitus</a>`);
-      links.push(`<a href="${esc(r.html_url)}">Release</a>`);
-      return `<article class="episode">
-        <div class="ep-head">
-          <span class="ep-title">${esc(r.name || r.tag_name)}</span>
-          <span class="badge ${mode}">${mode === "ilta" ? "iltapäivä" : "aamu"}</span>
-          <span class="badge">${esc(date)}</span>
+      <section id="latest-section" hidden aria-label="Uusin jakso">
+        <div class="section-bar">
+          <h2>Uusin jakso</h2>
+          <span id="status-count" class="controls"></span>
         </div>
-        ${mp3 ? `<audio controls preload="none" src="${esc(mp3.browser_download_url)}"></audio>` : ""}
-        <div class="links">${links.join("")}</div>
-        ${r.body ? `<details><summary>Lähdeyhteenveto</summary><div class="body">${renderBody(r.body)}</div></details>` : ""}
-      </article>`;
-    }).join("");
-  } catch (err) {
-    list.innerHTML = `<p class="error">Jaksoja ei voitu ladata juuri nyt (${esc(String(err.message || err))}). Katso
-      <a style="color:var(--accent)" href="https://github.com/${REPO}/releases">GitHub-releaset</a>.</p>`;
-  }
-}
-load();
-</script>
+        <div id="latest-mount"></div>
+      </section>
+
+      <section id="archive-section" aria-label="Kaikki jaksot">
+        <div class="section-bar">
+          <h2 id="archive-heading">Jaksot</h2>
+          <div class="controls">
+            <div class="filters" role="group" aria-label="Suodata jaksot">
+              <button class="filter-btn active" type="button" data-filter="all" aria-pressed="true">Kaikki</button>
+              <button class="filter-btn" type="button" data-filter="aamu" aria-pressed="false">Aamu</button>
+              <button class="filter-btn" type="button" data-filter="ilta" aria-pressed="false">Iltapäivä</button>
+            </div>
+            <input id="search" class="search-input" type="search" placeholder="Hae aiheista…" aria-label="Hae jaksoista ja tiivistelmistä">
+          </div>
+        </div>
+        <div id="list" aria-live="polite">
+          <p class="state-msg">Ladataan jaksoja…</p>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div>
+        Musiikki: Pumpupthemind, Calm Hi Tech (Pixabay Content License) ·
+        Käsitellyt aiheet: <a href="https://github.com/kavierim/ai-podcast/blob/main/data/podcast_aiheet.md">podcast_aiheet.md</a>
+      </div>
+      <div class="footer-links">
+        <a href="https://kavierim.github.io/">kavierim.github.io</a>
+        <a href="https://github.com/kavierim/ai-podcast/releases">Releaset</a>
+        <a href="https://github.com/kavierim/ai-podcast/releases.atom">Atom / RSS</a>
+        <a href="https://github.com/kavierim/ai-podcast">GitHub</a>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    // Quiet drifting topographic contour lines matching kavierim.github.io.
+    (() => {
+      const canvas = document.getElementById('topo-bg');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let w = 0, h = 0, dpr = 1, t = 0, raf = 0;
+
+      function resize() {
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        w = window.innerWidth;
+        h = window.innerHeight;
+        canvas.width = w * dpr;
+        canvas.height = h * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      function height(nx, ny, time) {
+        return (
+          Math.sin(nx * 2.4 + time * 0.14) * Math.cos(ny * 1.9 - time * 0.10) +
+          0.55 * Math.sin((nx + ny) * 1.7 - time * 0.12) +
+          0.32 * Math.cos((nx * 3.1 - ny * 2.2) + time * 0.09)
+        );
+      }
+
+      function drawContours(time) {
+        ctx.clearRect(0, 0, w, h);
+
+        const g1 = ctx.createRadialGradient(w * 0.82, h * 0.16, 10, w * 0.82, h * 0.16, Math.max(w, h) * 0.55);
+        g1.addColorStop(0, 'rgba(30, 75, 82, 0.055)');
+        g1.addColorStop(1, 'rgba(30, 75, 82, 0)');
+        ctx.fillStyle = g1;
+        ctx.fillRect(0, 0, w, h);
+
+        const g2 = ctx.createRadialGradient(w * 0.14, h * 0.82, 10, w * 0.14, h * 0.82, Math.max(w, h) * 0.5);
+        g2.addColorStop(0, 'rgba(155, 82, 44, 0.045)');
+        g2.addColorStop(1, 'rgba(155, 82, 44, 0)');
+        ctx.fillStyle = g2;
+        ctx.fillRect(0, 0, w, h);
+
+        const step = w < 640 ? 22 : 26;
+        const cols = Math.ceil(w / step) + 1;
+        const rows = Math.ceil(h / step) + 1;
+        const scale = 0.0029;
+        const field = new Float32Array(cols * rows);
+
+        for (let j = 0; j < rows; j++) {
+          const ny = j * step * scale;
+          for (let i = 0; i < cols; i++) {
+            field[j * cols + i] = height(i * step * scale, ny, time);
+          }
+        }
+
+        const levels = [-1.15, -0.82, -0.5, -0.18, 0.14, 0.46, 0.78, 1.1];
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+
+        for (let li = 0; li < levels.length; li++) {
+          const lv = levels[li];
+          const isIndex = li % 3 === 1;
+          ctx.beginPath();
+          for (let j = 0; j < rows - 1; j++) {
+            const y = j * step;
+            for (let i = 0; i < cols - 1; i++) {
+              const x = i * step;
+              const v0 = field[j * cols + i] - lv;
+              const v1 = field[j * cols + i + 1] - lv;
+              const v2 = field[(j + 1) * cols + i + 1] - lv;
+              const v3 = field[(j + 1) * cols + i] - lv;
+
+              const pts = [];
+              if ((v0 < 0) !== (v1 < 0)) pts.push([x + step * (v0 / (v0 - v1)), y]);
+              if ((v1 < 0) !== (v2 < 0)) pts.push([x + step, y + step * (v1 / (v1 - v2))]);
+              if ((v2 < 0) !== (v3 < 0)) pts.push([x + step * (v3 / (v3 - v2)), y + step]);
+              if ((v3 < 0) !== (v0 < 0)) pts.push([x, y + step * (v0 / (v0 - v3))]);
+
+              if (pts.length === 2) {
+                ctx.moveTo(pts[0][0], pts[0][1]);
+                ctx.lineTo(pts[1][0], pts[1][1]);
+              } else if (pts.length === 4) {
+                ctx.moveTo(pts[0][0], pts[0][1]);
+                ctx.lineTo(pts[1][0], pts[1][1]);
+                ctx.moveTo(pts[2][0], pts[2][1]);
+                ctx.lineTo(pts[3][0], pts[3][1]);
+              }
+            }
+          }
+          ctx.strokeStyle = isIndex ? 'rgba(155, 82, 44, 0.095)' : 'rgba(30, 75, 82, 0.068)';
+          ctx.lineWidth = isIndex ? 1.4 : 0.95;
+          ctx.stroke();
+        }
+      }
+
+      function frame() {
+        drawContours(t);
+        if (!reduceMotion) {
+          t += 0.012;
+          raf = requestAnimationFrame(frame);
+        }
+      }
+
+      resize();
+      window.addEventListener('resize', () => { resize(); if (reduceMotion) drawContours(t); });
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden && raf) { cancelAnimationFrame(raf); raf = 0; }
+        else if (!document.hidden && !reduceMotion && !raf) frame();
+      });
+      frame();
+    })();
+
+    // Load and render AI podcast releases from GitHub API.
+    (() => {
+      const REPO = 'kavierim/ai-podcast';
+      const API = `https://api.github.com/repos/${REPO}/releases?per_page=100`;
+      const CACHE_KEY = 'kavierim_ai_podcast_page_v2';
+      const TTL_MS = 2 * 60 * 1000;
+
+      const latestSection = document.getElementById('latest-section');
+      const latestMount = document.getElementById('latest-mount');
+      const archiveHeading = document.getElementById('archive-heading');
+      const statusCount = document.getElementById('status-count');
+      const listEl = document.getElementById('list');
+      const searchEl = document.getElementById('search');
+      const filterBtns = Array.from(document.querySelectorAll('.filter-btn'));
+
+      let allReleases = [];
+      let activeFilter = 'all';
+      let searchQuery = '';
+      let archiveItems = [];
+      let emptyFilterMsg = null;
+      let latestMeta = null;
+
+      function esc(s) {
+        return String(s || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function formatInline(raw) {
+        let s = esc(raw);
+        // Markdown links [label](https://...)
+        s = s.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g,
+          '<a href="$2" target="_blank" rel="noopener">$1</a>');
+        // Bold **text**
+        s = s.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+        // Bare URLs (not already inside an href="")
+        s = s.replace(/(^|[\s(,])(https?:\/\/[^\s<)]+)/g, (match, prefix, url) => {
+          const clean = url.replace(/[.,;:]+$/, '');
+          const tail = url.slice(clean.length);
+          return `${prefix}<a href="${clean}" target="_blank" rel="noopener">${clean}</a>${tail}`;
+        });
+        return s;
+      }
+
+      function renderBody(md) {
+        const lines = String(md || '').split(/\r?\n/);
+        let html = '';
+        let inList = false;
+        for (const raw of lines) {
+          const line = raw.trimEnd();
+          if (/^\s*[-*]\s+/.test(line)) {
+            if (!inList) { html += '<ul>'; inList = true; }
+            html += '<li>' + formatInline(line.replace(/^\s*[-*]\s+/, '')) + '</li>';
+          } else {
+            if (inList) { html += '</ul>'; inList = false; }
+            if (/^#{1,3}\s+/.test(line)) {
+              html += '<h3>' + esc(line.replace(/^#{1,3}\s+/, '')) + '</h3>';
+            } else if (line.trim()) {
+              html += '<p>' + formatInline(line) + '</p>';
+            }
+          }
+        }
+        if (inList) html += '</ul>';
+        return html;
+      }
+
+      function fmtDate(iso) {
+        try {
+          return new Date(iso).toLocaleDateString('fi-FI');
+        } catch {
+          return iso || '';
+        }
+      }
+
+      function fmtSize(bytes) {
+        return (bytes / 1048576).toFixed(1).replace('.', ',') + ' Mt';
+      }
+
+      function getMode(rel) {
+        return /ilta/i.test(rel.tag_name || '') ? 'ilta' : 'aamu';
+      }
+
+      function buildLinks(rel) {
+        const assets = rel.assets || [];
+        const mp3 = assets.find(a => a.name && a.name.endsWith('.mp3'));
+        const md = assets.find(a => a.name && a.name.endsWith('.md'));
+        const txt = assets.find(a => a.name && a.name.endsWith('.txt'));
+        const parts = [];
+        if (mp3) parts.push(`<a href="${esc(mp3.browser_download_url)}" download>Lataa MP3 (${fmtSize(mp3.size)})</a>`);
+        if (md) parts.push(`<a href="${esc(md.browser_download_url)}">Yhteenveto</a>`);
+        if (txt) parts.push(`<a href="${esc(txt.browser_download_url)}">Käsikirjoitus</a>`);
+        parts.push(`<a href="${esc(rel.html_url)}">Release</a>`);
+        return { mp3, html: parts.join('<span class="sep">·</span>') };
+      }
+
+      function renderEpisode(rel, opts = {}) {
+        const mode = getMode(rel);
+        const modeLabel = mode === 'ilta' ? 'Iltapäivä' : 'Aamu';
+        const date = fmtDate(rel.published_at || rel.created_at);
+        const title = rel.name || rel.tag_name;
+        const { mp3, html: linksHtml } = buildLinks(rel);
+        const openAttr = opts.openSummary ? ' open' : '';
+        const summaryHtml = rel.body
+          ? `<details class="summary"${openAttr}><summary>Lähteet ja tiivistelmä</summary><div class="summary-body">${renderBody(rel.body)}</div></details>`
+          : '';
+
+        if (opts.featured) {
+          return `<article class="episode featured">
+            <div class="featured-meta">
+              <span class="ep-kind ${mode}">${modeLabel}</span>
+              <span>${esc(date)}</span>
+            </div>
+            <h3 class="ep-title"><a href="${esc(rel.html_url)}">${esc(title)}</a></h3>
+            ${mp3 ? `<audio controls preload="metadata" src="${esc(mp3.browser_download_url)}" aria-label="${esc(title)}"></audio>` : ''}
+            <div class="inline-links">${linksHtml}</div>
+            ${summaryHtml}
+          </article>`;
+        }
+
+        return `<article class="episode">
+          <div class="ep-aside">
+            <span>${esc(date)}</span>
+            <span class="ep-kind ${mode}">${modeLabel}</span>
+          </div>
+          <div class="ep-body">
+            <h3 class="ep-title"><a href="${esc(rel.html_url)}">${esc(title)}</a></h3>
+            ${mp3 ? `<audio controls preload="none" src="${esc(mp3.browser_download_url)}" aria-label="${esc(title)}"></audio>` : ''}
+            <div class="inline-links">${linksHtml}</div>
+            ${summaryHtml}
+          </div>
+        </article>`;
+      }
+
+      function wireSinglePlay() {
+        const players = document.querySelectorAll('audio');
+        players.forEach(p => {
+          p.addEventListener('play', () => {
+            players.forEach(other => {
+              if (other !== p && !other.paused) other.pause();
+            });
+          });
+        });
+      }
+
+      function matchesFilter(meta, filter, q) {
+        if (filter !== 'all' && meta.mode !== filter) return false;
+        if (!q) return true;
+        return meta.hay.includes(q);
+      }
+
+      function makeMeta(rel) {
+        return {
+          mode: getMode(rel),
+          hay: `${rel.name || ''} ${rel.tag_name || ''} ${rel.body || ''}`.toLowerCase(),
+        };
+      }
+
+      function mountAll() {
+        if (!allReleases.length) {
+          latestSection.hidden = true;
+          latestMount.innerHTML = '';
+          latestMeta = null;
+          archiveItems = [];
+          emptyFilterMsg = null;
+          archiveHeading.textContent = 'Jaksot';
+          listEl.innerHTML = '<p class="state-msg">Ei vielä julkaistuja jaksoja.</p>';
+          return;
+        }
+
+        latestMeta = makeMeta(allReleases[0]);
+        latestMount.innerHTML = renderEpisode(allReleases[0], { featured: true, openSummary: false });
+
+        const rest = allReleases.slice(1);
+        const container = document.createElement('div');
+        container.className = 'episode-list';
+        archiveItems = [];
+
+        if (rest.length) {
+          const temp = document.createElement('div');
+          temp.innerHTML = rest.map(r => renderEpisode(r)).join('');
+          const nodes = Array.from(temp.children);
+          rest.forEach((rel, idx) => {
+            const el = nodes[idx];
+            container.appendChild(el);
+            archiveItems.push({ el, meta: makeMeta(rel) });
+          });
+        }
+
+        emptyFilterMsg = document.createElement('p');
+        emptyFilterMsg.className = 'state-msg';
+        emptyFilterMsg.hidden = true;
+        emptyFilterMsg.textContent = rest.length
+          ? 'Ei osumia valitulla rajauksella.'
+          : 'Ei vielä aiempia jaksoja.';
+
+        listEl.innerHTML = '';
+        listEl.appendChild(container);
+        listEl.appendChild(emptyFilterMsg);
+        wireSinglePlay();
+        applyFilters();
+      }
+
+      function applyFilters() {
+        if (!allReleases.length) return;
+        const q = searchQuery.trim().toLowerCase();
+        const isFiltered = activeFilter !== 'all' || q.length > 0;
+
+        const latestVisible = latestMeta ? matchesFilter(latestMeta, activeFilter, q) : false;
+        latestSection.hidden = !latestVisible;
+
+        let visibleArchive = 0;
+        for (const item of archiveItems) {
+          const show = matchesFilter(item.meta, activeFilter, q);
+          item.el.hidden = !show;
+          if (show) visibleArchive++;
+        }
+
+        const totalVisible = (latestVisible ? 1 : 0) + visibleArchive;
+        statusCount.textContent = isFiltered
+          ? `${totalVisible} / ${allReleases.length} jaksoa`
+          : `${allReleases.length} jaksoa`;
+
+        archiveHeading.textContent = isFiltered
+          ? `Aiemmat jaksot (${visibleArchive})`
+          : (archiveItems.length ? 'Aiemmat jaksot' : 'Arkisto');
+
+        if (emptyFilterMsg) {
+          if (visibleArchive === 0 && !latestVisible) {
+            emptyFilterMsg.textContent = 'Ei osumia valitulla rajauksella.';
+            emptyFilterMsg.hidden = false;
+          } else if (visibleArchive === 0 && isFiltered) {
+            emptyFilterMsg.textContent = 'Ei muita osumia aiemmissa jaksoissa.';
+            emptyFilterMsg.hidden = false;
+          } else if (archiveItems.length === 0) {
+            emptyFilterMsg.textContent = 'Ei vielä aiempia jaksoja.';
+            emptyFilterMsg.hidden = false;
+          } else {
+            emptyFilterMsg.hidden = true;
+          }
+        }
+      }
+
+      filterBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeFilter = btn.dataset.filter || 'all';
+          filterBtns.forEach(b => {
+            const isActive = b === btn;
+            b.classList.toggle('active', isActive);
+            b.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+          });
+          applyFilters();
+        });
+      });
+
+      if (searchEl) {
+        searchEl.addEventListener('input', () => {
+          searchQuery = searchEl.value || '';
+          applyFilters();
+        });
+      }
+
+      function readCache() {
+        try {
+          return JSON.parse(sessionStorage.getItem(CACHE_KEY) || 'null');
+        } catch {
+          return null;
+        }
+      }
+
+      function saveCache(data) {
+        try {
+          sessionStorage.setItem(CACHE_KEY, JSON.stringify({ ts: Date.now(), data }));
+        } catch {}
+      }
+
+      async function load() {
+        const cached = readCache();
+        if (cached && Array.isArray(cached.data) && (Date.now() - cached.ts) < TTL_MS) {
+          allReleases = cached.data;
+          mountAll();
+          return;
+        }
+
+        try {
+          const res = await fetch(API, { headers: { Accept: 'application/vnd.github+json' } });
+          if (!res.ok) throw new Error(`GitHub API ${res.status}`);
+          const releases = (await res.json()).filter(r => !r.draft);
+          allReleases = releases;
+          saveCache(releases);
+          mountAll();
+        } catch (err) {
+          if (cached && Array.isArray(cached.data) && cached.data.length) {
+            allReleases = cached.data;
+            mountAll();
+            return;
+          }
+          latestSection.hidden = true;
+          listEl.innerHTML = `<p class="state-msg">Jaksoja ei saatu ladattua juuri nyt (${esc(String(err.message || err))}). Löydät ne suoraan <a href="https://github.com/${REPO}/releases">GitHub-releaseista</a>.</p>`;
+        }
+      }
+
+      load();
+    })();
+  </script>
 </body>
 </html>
