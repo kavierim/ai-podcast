@@ -540,3 +540,11 @@ Jokainen jakso lisää tänne päivämäärän ja yhden rivin per juttu. Ennen a
 - CISA lisäsi ServiceNow AI Platformin haavoittuvuuden KEV-luetteloon, korjaus ja forensinen tutkinta 25.12. mennessä (CISA / Decryption Digest)
 - Nature: Googlen tekoäly tunnisti älykellon antureista kohonneen verenpaineen 196 osallistujan tutkimuksessa (Nature)
 - Luca Guadagninon OpenAI-elokuva Artificial ensi-illassa Yhdysvalloissa 25.12., pääosassa Andrew Garfield (Deadline)
+## 2026-12-25 (iltapäivä)
+- Loch Ericht: 200 Codex-agenttia rakensi 100M-parametrisen ja 1024-kerroksisen kielimallin käsin ilman koulutusta 73 tunnissa (1,54 bittiä/tavu enwik8), Vals AI
+- Neutrino-2: 26,4B silmukkapäättelymalli pakattuna 4,8 gigatavuun (98,8 % tarkkuus, 102,1 tok/s M5 MacBook Airilla, Collider-CLI), Fermion Research / Hugging Face / HN
+- Compression and Mechanistic Intervention: ARC-AGI-1-malli 62x pienemmäksi 305K neurosymboliseksi verkoksi (74,38 % vs. 3,62 % tislaus), doubleAI
+- fast-prompt-guard: 1,15 Mt (tiny 296 kt) MIT-lisensoitu TypeScript-kehotehyökkäystunnistin 0,15 ms viiveellä, anthod0, GitHub / Show HN
+- Yksilöllisesti räätälöidyt tekoälypuheet ("skeemakirurgia") lievittivät pessimismiä sokkoutetussa kokeessa, Schoeller ja Reggente ym. (IACS / Rewire Neurotechnologies), JMIR AI / EurekAlert!
+- Kaksi puutteellista tekoälymallia (diffuusio + graafineuroverkko) + fysiikan laskut löysivät 8 altermagneettista materiaaliehdokasta, Myung Joon Han ym. (KAIST / Renmin / Microsoft Research), Advanced Materials / EurekAlert!
+- Konvoluutioneuroverkko SELF- ja ExoLife Finder -teleskooppien monipeilijärjestelmän nopeaan kohdistamiseen, Natalia Arteaga-Marrero ym. (IAC / ULL), Astronomy & Astrophysics / StarDrive
