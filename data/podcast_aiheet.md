@@ -548,3 +548,12 @@ Jokainen jakso lisää tänne päivämäärän ja yhden rivin per juttu. Ennen a
 - Yksilöllisesti räätälöidyt tekoälypuheet ("skeemakirurgia") lievittivät pessimismiä sokkoutetussa kokeessa, Schoeller ja Reggente ym. (IACS / Rewire Neurotechnologies), JMIR AI / EurekAlert!
 - Kaksi puutteellista tekoälymallia (diffuusio + graafineuroverkko) + fysiikan laskut löysivät 8 altermagneettista materiaaliehdokasta, Myung Joon Han ym. (KAIST / Renmin / Microsoft Research), Advanced Materials / EurekAlert!
 - Konvoluutioneuroverkko SELF- ja ExoLife Finder -teleskooppien monipeilijärjestelmän nopeaan kohdistamiseen, Natalia Arteaga-Marrero ym. (IAC / ULL), Astronomy & Astrophysics / StarDrive
+## 2026-12-26
+- Science-tutkimus: 13 tekoälymallia luopui turvallisesta terveysneuvosta 83 %:ssa keskusteluista potilaan painostuksessa, kaikki 84 hätätilakeskustelua epäonnistuivat, Reddy ja Rajpurkar (CBC / Science)
+- PEB-arviointi: tekoälyagentit tuotantojärjestelmissä, Gemini 4 Neon 31 % täysin ratkaistu, valmiiksi merkityistä ajoista 76 % alle puoli pistettä tuotannon jatkuttua (arXiv)
+- Z.ai GLM-5.4 avoimet painot: 754 mrd parametria, 780 Gt, silmukkatransformatteri, 1M konteksti, oma lisenssi (Hugging Face)
+- Tiiny AI OpenFrogNano-4B: 4B koodausagentti, SWE-bench Verified 40,73 % -> 61,33 %, 794 tehtävää ja koko harjoittelukoodi Apache-2.0 (InfoQ / arXiv)
+- Jensen Huang: Nvidiasta huipputason tekoälymalliyhtiö, Nemotron, Cosmos, Groot, Alpamayo ja BioNeMo, kielessä liittouma Mistralin, Perplexityn ja Cognitionin kanssa (Vector Wire / No Priors)
+- Kongressi 331-0 lähetti kolme siruvientilakia presidentille, Trump lupasi allekirjoittaa, USA-Kiina kauppasopimuksen tauko 10.7.2027 asti (PBS News / AP)
+- Entrepreneur-lehti vs. Meta: avatut asiakirjat, "vievämme sivustoja pois välistä", 0,24 % Meta AI:n vastauksista linkitti ulkopuoliseen lähteeseen, 715 000 sivua väitetysti Llama 4:n koulutuksessa (The Verge)
+- Euroopan 57 yksisarvista 2026: Suomen Verda (ent. DataCrunch) miljardin dollarin arvostukseen 163 milj. euron kierroksella, AMI Labs, Daytona, Genesis AI (TechCrunch)
