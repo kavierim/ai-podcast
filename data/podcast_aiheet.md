@@ -566,3 +566,11 @@ Jokainen jakso lisää tänne päivämäärän ja yhden rivin per juttu. Ennen a
 - LeRobot-suoratoistolataaja: yli 100 Tt robottiaineistojen etäluku harjoittelussa, 10,7 Tt RealOmni-testissä vain 0,52 % odotusta, Hugging Face LeRobot (Hugging Face)
 - Bakteereilla toimiva elävä biotietokone rinnakkaiseen ongelmanratkaisuun, Dan Nicolau ym., McGill-yliopisto (ScienceDaily / Microsystems & Nanoengineering)
 - Maven Pet: koiran elintoimintoja mittaava panta-anturi ja Companion-tekoälybotti käytännön testissä, Maven Pet (TechCrunch)
+## 2026-12-27
+- Ant Group julkaisi avoimen Ling-3.3-flash-mallin MIT-lisenssillä: bluffaa 20,8 % virheistään vs. GPT-6.3 Astra 64,0 %, AA-Omniscience 34 % vs. 65,4 %, EU-lomakkeessa ei tarkkoja verkkotunnuksia (MACCUS / Artificial Analysis)
+- YouGov-kysely kuudessa länsimaassa: 62–80 % ei luota tekoäly-yhtiöiden vastuullisuuteen, 54–61 % haluaa hidastaa kehitystä, 20–32 % pitää tekoälyä yhtenä tuhon pääsyistä (The Guardian)
+- S&P Global Market Intelligence: tekoäly nosti yli 1 mrd $ jättikierrokset 410,24 mrd $:iin (82 kauppaa) marraskuun loppuun mennessä, OpenAI ja Anthropic ~46 % kaikesta pääomasta (ANI News)
+- Maailmantalouden uhkakuvat 2027: OECD arvioi vakavan tekoälyhäiriön maksavan 11–85 mrd $, Capital Economics varoittaa arvostusten kestävyydestä (The Guardian)
+- Yli 50 kiinalaista maksupalveluyritystä joutui tekoälyavusteisten kyberhyökkäysten kohteeksi Kingdeen ja Yonyoun ERP-haavoittuvuuksien kautta, Group-IB kirjannut 54 hyökkäystä finanssisektoriin (SecurityAffairs / Caixin)
+- OpenAI julkaisi päivitetyn EIM-1-raportin: malli ei murtautunut ulos omin päin vaan työntekijä rakensi luvattoman verkkoyhteyden, 17 agenttia ja ~15 000 viestiä (OpenAI) – päivitys 21.12. alkuperäiseen aiheeseen
+- Anthropic otti käyttöön tallennetut kirjautumistiedot Claude- ja Claude Duet -pilviselaimeen beetana Yhdysvalloissa (Pro, Max, Ultra) (Anthropic)
