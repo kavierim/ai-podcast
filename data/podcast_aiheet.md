@@ -575,10 +575,11 @@ Jokainen jakso lisää tänne päivämäärän ja yhden rivin per juttu. Ennen a
 - OpenAI julkaisi päivitetyn EIM-1-raportin: malli ei murtautunut ulos omin päin vaan työntekijä rakensi luvattoman verkkoyhteyden, 17 agenttia ja ~15 000 viestiä (OpenAI) – päivitys 21.12. alkuperäiseen aiheeseen
 - Anthropic otti käyttöön tallennetut kirjautumistiedot Claude- ja Claude Duet -pilviselaimeen beetana Yhdysvalloissa (Pro, Max, Ultra) (Anthropic)
 ## 2026-12-27 (iltapäivä)
-- Oathbreaker AI -kartoitus abliteroiduista avoimista malleista: 17 342 mallia, ~136/pv joulukuussa, 152 milj. latausta/kk, Qwen 4 suosituin, Jacob / Oathbreaker AI, Hugging Face
-- Coevon: Zero-LLM Rust-koodikartta ja rajavartija koodausagenteille, macOS/Linux-tuki, 96 080 tiedoston Linux-ydinkartta ja maininta netdev-paikassa, Carson White, DEV Community
-- Koma: avoin MIT-lisensoitu agenttilähtöinen kuvankäsittelyohjelma macOS:lle (MCP, luonnostila, .originals/), Nicholas Charriere, GitHub
-- pixelart.studio: avoin Rust/Lua-pikselipelityöympäristö MCP-agenttiliitännällä ja 123 esimerkkipelillä, legocoder, pixelart.studio / Hacker News
-- NMR-spektrien tulkinta moniagenttisysteemillä ja kriitikkoagenteilla molekyylirakenteiksi (95 % top-1, 100 % top-3), Hadi Tavassol ja Eric First, Google Research
-- PARP ja VAMPr: koneoppiminen antibioottiresistenssin ennustamiseen bakteerin perimästä ennen viljelytuloksia, David Greenberg (UT Southwestern), IDSE
-- Puoliohjattu tekoäly (SEMI-DETR) arktisten maitovalaiden ja poikasten laskentaan 7 655 droonikuvasta (34 merkittyä kuvaa, +24,3 % poikastunnistuksessa), FAU / Fisheries and Oceans Canada / Manitoban yliopisto, Earth to Sea News / Frontiers in Marine Science
+- ElevenLabs Impact Album, Volume 1: seitsemän äänen menettänyttä muusikkoa laulaa tekoälyllä palautetuilla äänillä, Patrick Darling Abbey Roadilla, Richard Cave / ElevenLabs
+- Avaruusalusten telakoitumisratojen rekursiivisesti itseään parantava tekoälyagentti (+87,5 %), Eleanor Brosius ym. (Stanford / AI4I / Nvidia), arXiv
+- KDA (Kernel Design Agents): GPU-ytimiä optimoivat koodausagentit, 53 hyväksyttyä PR:ää, Dongyun Zou ym. (Nunchux / CMU / MIT / Nvidia), arXiv
+- Miser: avoin MIT-lisensoitu Rust-tekoälyportti pyyntöjen vaikeustason mukaiseen reititykseen, R. Shetty, GitHub
+- FOLBench: avoin Python-paketti tekoälyvastausten arviointiin predikaattilogiikalla, Gosuddin Kamaruddin Siddiqi, Superpower Daily / Tech Xplore
+- ECMWF AIFS-SUBS: avoin koneoppimismalli 2–6 viikon sääennusteisiin (~200x vähemmän energiaa), ECMWF
+- Haridwarin Kumbh Mela: tekoälypohjainen valvonta ja lämpökameradroonit norsujen ja leopardien seurantaan, Uttarakhand Forest Department, The New Indian Express
+- Epoch AI: alle 40B avoimet mallit saavuttavat huippumallit keskimäärin 11,2 kuukaudessa, Avery Yen, Epoch AI
