@@ -583,3 +583,13 @@ Jokainen jakso lisää tänne päivämäärän ja yhden rivin per juttu. Ennen a
 - ECMWF AIFS-SUBS: avoin koneoppimismalli 2–6 viikon sääennusteisiin (~200x vähemmän energiaa), ECMWF
 - Haridwarin Kumbh Mela: tekoälypohjainen valvonta ja lämpökameradroonit norsujen ja leopardien seurantaan, Uttarakhand Forest Department, The New Indian Express
 - Epoch AI: alle 40B avoimet mallit saavuttavat huippumallit keskimäärin 11,2 kuukaudessa, Avery Yen, Epoch AI
+## 2026-12-28
+- Trump jätti allekirjoittamatta Kiinan siruvientilain mutta ei käytä veto-oikeutta, varoitti Taiwan-konfliktista ja maatalousvastatoimista, EU ja ASML huolissaan (The Guardian / TechCrunch) – päivitys 26.12. vientivalvontajuttuun
+- Google DeepMind lisäsi erilliset salausanalyysin turvakaiteet Gemini Carbon- ja Neon-malleihin ja kielsi salauksen heikentämisen ehdoissaan (Google DeepMind) – päivitys 6.12. ja 7.12. salausuutiseen
+- Aasian ja Tyynenmeren kyberhälytys: Japanin Mynaportal (300 000), Japan Post Bank, Etelä-Korean tulli (860 000) ja Singaporen NHG Health/Synapxe (1,1 milj.) tietomurtojen kohteena (TechCrunch) – päivitys 27.12. Kiinan maksupalveluhyökkäykseen
+- Vodafone vahvisti Britanniassa 22.12. kyberhyökkäyksen, rajattuja tietoja alle 25 000 asiakkaalta (TechCrunch)
+- SK Hynix aloitti 8-kerroksisten 32 Gt HBM4E-tekoälymuistien massatuotannon etuajassa, +20 % energiatehokkuus, Samsung kirii markkinaosuudessa (Taipei Times / Bloomberg)
+- OKX:n toimitusjohtaja Star Xu: tekoäly korvasi 99 % manuaalisesta koodauksesta (tarkistamaton arvio), varoitti teknisestä velasta ja ulkoistetun koodin tietoturvariskeistä (Emergent)
+- CoinPoker hylkäsi pelaajan käteispelien MM-kisoista Anthropicin Claudella rakennetun ”super-HUD”-apuohjelman vuoksi ja palautti 250 000 dollaria (NettiPokeri.com)
+- Tesla FSD v15.2 -päivitys alle 1 %:lle Pohjois-Amerikan autoista: Grok-ääniohjaus avustetun ajamisen käynnistämiseen, reittiin ja nopeusprofiileihin (Interesting Engineering)
+- Saksalaiset ääninäyttelijät (mm. Patrick Winczewski, Matti Klemm) kiistelevät Netflixin kanssa vanhojen äänitteiden käytöstä tekoälykoulutukseen, oikeuskäsittely ensi kuussa (Emergent / BBC)
