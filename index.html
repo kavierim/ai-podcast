@@ -607,7 +607,7 @@
             Koottu, luettu ja julkaistu automaattisesti tekoälyllä — kahdesti päivässä.
           </p>
         </div>
-        <img class="hero-art" src="assets/host-hero.png" width="960" height="640" alt="Pohjoismainen muste- ja vesivärikuva AI-podcastin juontajasta mikrofonin äärellä">
+        <img class="hero-art" src="assets/host-poster.png" data-static="assets/host-poster.png" data-anim="assets/host-anim.webp" width="640" height="360" alt="Pohjoismainen muste- ja vesivärikuva AI-podcastin juontajasta mikrofonin äärellä">
       </div>
 
       <section id="latest-section" hidden aria-label="Uusin jakso">
@@ -922,12 +922,60 @@
       function wireSinglePlay() {
         if (singlePlayWired) return;
         singlePlayWired = true;
+        const heroImg = document.querySelector('.hero-art[data-anim]');
+        const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const staticSrc = heroImg?.dataset.static || heroImg?.src || '';
+        const animSrc = heroImg?.dataset.anim || '';
+        let animLoaded = false;
+        let animPreloading = false;
+        let hoveringHero = false;
+
+        const isAnyPlaying = () => Array.from(document.querySelectorAll('audio'))
+          .some(a => !a.paused && !a.ended);
+
+        const syncHeroState = () => {
+          if (!heroImg || !animSrc || reduceMotion) return;
+          const shouldPlay = hoveringHero || isAnyPlaying();
+          if (!shouldPlay) {
+            heroImg.src = staticSrc;
+            return;
+          }
+          if (animLoaded) {
+            if (heroImg.getAttribute('src') !== animSrc) heroImg.src = animSrc;
+            return;
+          }
+          if (animPreloading) return;
+          animPreloading = true;
+          const loader = new Image();
+          loader.onload = () => {
+            animLoaded = true;
+            animPreloading = false;
+            if (hoveringHero || isAnyPlaying()) heroImg.src = animSrc;
+          };
+          loader.onerror = () => { animPreloading = false; };
+          loader.src = animSrc;
+        };
+
+        if (heroImg) {
+          heroImg.addEventListener('pointerenter', () => { hoveringHero = true; syncHeroState(); });
+          heroImg.addEventListener('pointerleave', () => { hoveringHero = false; syncHeroState(); });
+        }
+
         document.addEventListener('play', (e) => {
           const target = e.target;
           if (!target || target.tagName !== 'AUDIO') return;
           document.querySelectorAll('audio').forEach(other => {
             if (other !== target && !other.paused) other.pause();
           });
+          syncHeroState();
+        }, true);
+
+        document.addEventListener('pause', (e) => {
+          if (e.target && e.target.tagName === 'AUDIO') syncHeroState();
+        }, true);
+
+        document.addEventListener('ended', (e) => {
+          if (e.target && e.target.tagName === 'AUDIO') syncHeroState();
         }, true);
       }
 
