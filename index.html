@@ -764,8 +764,8 @@
     // Load and render AI podcast releases from GitHub API.
     (() => {
       const REPO = 'kavierim/ai-podcast';
-      const API = `https://api.github.com/repos/${REPO}/releases?per_page=100`;
-      const CACHE_KEY = 'kavierim_ai_podcast_page_v2';
+      const PER_PAGE = 100;
+      const CACHE_KEY = 'kavierim_ai_podcast_page_v3';
       const TTL_MS = 2 * 60 * 1000;
 
       const latestSection = document.getElementById('latest-section');
@@ -780,12 +780,19 @@
       let allReleases = [];
       let activeFilter = 'all';
       let searchQuery = '';
+      let archiveContainer = null;
       let archiveItems = [];
       let emptyFilterMsg = null;
       let loadMoreWrap = null;
       let loadMoreBtn = null;
+      let scrollSentinel = null;
+      let scrollObserver = null;
       let archiveCutoff = null;
       let latestMeta = null;
+      let apiPage = 0;
+      let hasMorePages = false;
+      let loadingMore = false;
+      let singlePlayWired = false;
 
       function startOfLocalDay(ts) {
         const d = new Date(ts);
@@ -913,14 +920,21 @@
       }
 
       function wireSinglePlay() {
-        const players = document.querySelectorAll('audio');
-        players.forEach(p => {
-          p.addEventListener('play', () => {
-            players.forEach(other => {
-              if (other !== p && !other.paused) other.pause();
-            });
+        if (singlePlayWired) return;
+        singlePlayWired = true;
+        document.addEventListener('play', (e) => {
+          const target = e.target;
+          if (!target || target.tagName !== 'AUDIO') return;
+          document.querySelectorAll('audio').forEach(other => {
+            if (other !== target && !other.paused) other.pause();
           });
-        });
+        }, true);
+      }
+
+      function createEpisodeElement(rel) {
+        const temp = document.createElement('div');
+        temp.innerHTML = renderEpisode(rel);
+        return temp.firstElementChild;
       }
 
       function matchesFilter(meta, filter, q) {
@@ -937,15 +951,93 @@
         };
       }
 
+      function disconnectObserver() {
+        if (scrollObserver) {
+          scrollObserver.disconnect();
+          scrollObserver = null;
+        }
+      }
+
+      function setupObserver() {
+        disconnectObserver();
+        if (!scrollSentinel || typeof IntersectionObserver === 'undefined') return;
+        scrollObserver = new IntersectionObserver((entries) => {
+          if (entries.some(entry => entry.isIntersecting)) {
+            showNextWeek();
+          }
+        }, { rootMargin: '320px 0px' });
+        scrollObserver.observe(scrollSentinel);
+      }
+
+      async function fetchPage(page) {
+        const url = `https://api.github.com/repos/${REPO}/releases?per_page=${PER_PAGE}&page=${page}`;
+        const res = await fetch(url, { headers: { Accept: 'application/vnd.github+json' } });
+        if (!res.ok) throw new Error(`GitHub API ${res.status}`);
+        const raw = await res.json();
+        return {
+          releases: raw.filter(r => !r.draft),
+          hasMore: raw.length === PER_PAGE,
+        };
+      }
+
+      async function showNextWeek() {
+        if (loadingMore) return;
+        const q = searchQuery.trim().toLowerCase();
+        const paginate = q.length === 0;
+        const matched = archiveItems.filter(item => matchesFilter(item.meta, activeFilter, q));
+        const nextHidden = paginate
+          ? matched.find(item => archiveCutoff !== null && item.meta.ts < archiveCutoff)
+          : null;
+
+        if (nextHidden) {
+          archiveCutoff = startOfLocalDay(nextHidden.meta.ts) - 6 * DAY_MS;
+          applyFilters();
+          return;
+        }
+
+        if (hasMorePages) {
+          loadingMore = true;
+          if (loadMoreBtn) {
+            loadMoreBtn.disabled = true;
+            loadMoreBtn.textContent = 'Ladataan lisää jaksoja…';
+          }
+          try {
+            const nextPage = apiPage + 1;
+            const result = await fetchPage(nextPage);
+            apiPage = nextPage;
+            hasMorePages = result.hasMore;
+            const seen = new Set(allReleases.map(r => r.id));
+            const added = result.releases.filter(r => !seen.has(r.id));
+            if (added.length) {
+              allReleases = allReleases.concat(added);
+              added.forEach(rel => {
+                archiveItems.push({ rel, meta: makeMeta(rel), el: null });
+              });
+              saveCache({ releases: allReleases, apiPage, hasMorePages });
+              if (paginate) {
+                archiveCutoff = startOfLocalDay(added[0].published_at ? Date.parse(added[0].published_at) : Date.parse(added[0].created_at)) - 6 * DAY_MS;
+              }
+            }
+          } catch {} finally {
+            loadingMore = false;
+            if (loadMoreBtn) loadMoreBtn.disabled = false;
+            applyFilters();
+          }
+        }
+      }
+
       function mountAll() {
+        disconnectObserver();
         if (!allReleases.length) {
           latestSection.hidden = true;
           latestMount.innerHTML = '';
           latestMeta = null;
+          archiveContainer = null;
           archiveItems = [];
           emptyFilterMsg = null;
           loadMoreWrap = null;
           loadMoreBtn = null;
+          scrollSentinel = null;
           archiveCutoff = null;
           archiveHeading.textContent = 'Jaksot';
           listEl.innerHTML = '<p class="state-msg">Ei vielä julkaistuja jaksoja.</p>';
@@ -956,21 +1048,10 @@
         latestMount.innerHTML = renderEpisode(allReleases[0], { featured: true, openSummary: false });
 
         const rest = allReleases.slice(1);
-        const container = document.createElement('div');
-        container.className = 'episode-list';
-        archiveItems = [];
+        archiveContainer = document.createElement('div');
+        archiveContainer.className = 'episode-list';
+        archiveItems = rest.map(rel => ({ rel, meta: makeMeta(rel), el: null }));
         archiveCutoff = null;
-
-        if (rest.length) {
-          const temp = document.createElement('div');
-          temp.innerHTML = rest.map(r => renderEpisode(r)).join('');
-          const nodes = Array.from(temp.children);
-          rest.forEach((rel, idx) => {
-            const el = nodes[idx];
-            container.appendChild(el);
-            archiveItems.push({ el, meta: makeMeta(rel) });
-          });
-        }
 
         emptyFilterMsg = document.createElement('p');
         emptyFilterMsg.className = 'state-msg';
@@ -985,25 +1066,21 @@
         loadMoreBtn = document.createElement('button');
         loadMoreBtn.type = 'button';
         loadMoreBtn.className = 'load-more-btn';
-        loadMoreBtn.addEventListener('click', () => {
-          const q = searchQuery.trim().toLowerCase();
-          const matched = archiveItems.filter(item => matchesFilter(item.meta, activeFilter, q));
-          const nextHidden = matched.find(item => archiveCutoff !== null && item.meta.ts < archiveCutoff);
-          if (nextHidden) {
-            archiveCutoff = startOfLocalDay(nextHidden.meta.ts) - 6 * DAY_MS;
-          } else {
-            archiveCutoff = -Infinity;
-          }
-          applyFilters();
-        });
+        loadMoreBtn.addEventListener('click', () => { showNextWeek(); });
         loadMoreWrap.appendChild(loadMoreBtn);
 
+        scrollSentinel = document.createElement('div');
+        scrollSentinel.id = 'scroll-sentinel';
+        scrollSentinel.setAttribute('aria-hidden', 'true');
+
         listEl.innerHTML = '';
-        listEl.appendChild(container);
+        listEl.appendChild(archiveContainer);
         listEl.appendChild(emptyFilterMsg);
+        listEl.appendChild(scrollSentinel);
         listEl.appendChild(loadMoreWrap);
         wireSinglePlay();
         applyFilters();
+        setupObserver();
       }
 
       function applyFilters() {
@@ -1025,32 +1102,52 @@
         let hiddenArchive = 0;
         for (const item of archiveItems) {
           const matches = matchesFilter(item.meta, activeFilter, q);
-          if (!matches) {
-            item.el.hidden = true;
-            continue;
+          const withinWeek = matches && (!paginate || archiveCutoff === null || item.meta.ts >= archiveCutoff);
+
+          if (withinWeek) {
+            // Lazy DOM creation: render element only when it becomes visible.
+            if (!item.el) {
+              item.el = createEpisodeElement(item.rel);
+              if (archiveContainer) archiveContainer.appendChild(item.el);
+            }
+            item.el.hidden = false;
+            visibleArchive++;
+          } else {
+            if (item.el) item.el.hidden = true;
+            if (matches) hiddenArchive++;
           }
-          const withinWeek = !paginate || archiveCutoff === null || item.meta.ts >= archiveCutoff;
-          item.el.hidden = !withinWeek;
-          if (withinWeek) visibleArchive++;
-          else hiddenArchive++;
         }
 
         const totalMatched = (latestVisible ? 1 : 0) + matchedArchive.length;
         statusCount.textContent = isFiltered
-          ? `${totalMatched} / ${allReleases.length} jaksoa`
-          : `${allReleases.length} jaksoa`;
+          ? `${totalMatched} / ${allReleases.length}${hasMorePages ? '+' : ''} jaksoa`
+          : `${allReleases.length}${hasMorePages ? '+' : ''} jaksoa`;
 
         archiveHeading.textContent = isFiltered
-          ? `Aiemmat jaksot (${matchedArchive.length})`
+          ? `Aiemmat jaksot (${matchedArchive.length}${hasMorePages ? '+' : ''})`
           : (archiveItems.length ? 'Aiemmat jaksot' : 'Arkisto');
 
+        const canLoadMore = (paginate && hiddenArchive > 0) || hasMorePages;
         if (loadMoreWrap && loadMoreBtn) {
-          if (paginate && hiddenArchive > 0) {
-            loadMoreBtn.textContent = `Näytä viikko lisää (${hiddenArchive} vanhempaa)`;
+          if (canLoadMore) {
+            if (!loadingMore) {
+              loadMoreBtn.textContent = hiddenArchive > 0
+                ? `Näytä viikko lisää (${hiddenArchive}${hasMorePages ? '+' : ''} vanhempaa)`
+                : 'Lataa vanhempia jaksoja…';
+            }
             loadMoreWrap.hidden = false;
           } else {
             loadMoreWrap.hidden = true;
           }
+        }
+
+        if (scrollSentinel) {
+          scrollSentinel.hidden = !canLoadMore;
+        }
+        if (!canLoadMore) {
+          disconnectObserver();
+        } else if (!scrollObserver && scrollSentinel) {
+          setupObserver();
         }
 
         if (emptyFilterMsg) {
@@ -1105,22 +1202,26 @@
 
       async function load() {
         const cached = readCache();
-        if (cached && Array.isArray(cached.data) && (Date.now() - cached.ts) < TTL_MS) {
-          allReleases = cached.data;
+        if (cached && cached.data && Array.isArray(cached.data.releases) && (Date.now() - cached.ts) < TTL_MS) {
+          allReleases = cached.data.releases;
+          apiPage = cached.data.apiPage || 1;
+          hasMorePages = Boolean(cached.data.hasMorePages);
           mountAll();
           return;
         }
 
         try {
-          const res = await fetch(API, { headers: { Accept: 'application/vnd.github+json' } });
-          if (!res.ok) throw new Error(`GitHub API ${res.status}`);
-          const releases = (await res.json()).filter(r => !r.draft);
-          allReleases = releases;
-          saveCache(releases);
+          const result = await fetchPage(1);
+          allReleases = result.releases;
+          apiPage = 1;
+          hasMorePages = result.hasMore;
+          saveCache({ releases: allReleases, apiPage, hasMorePages });
           mountAll();
         } catch (err) {
-          if (cached && Array.isArray(cached.data) && cached.data.length) {
-            allReleases = cached.data;
+          if (cached && cached.data && Array.isArray(cached.data.releases) && cached.data.releases.length) {
+            allReleases = cached.data.releases;
+            apiPage = cached.data.apiPage || 1;
+            hasMorePages = Boolean(cached.data.hasMorePages);
             mountAll();
             return;
           }
