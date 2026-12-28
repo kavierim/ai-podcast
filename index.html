@@ -481,6 +481,33 @@
       border-bottom-color: var(--accent);
     }
 
+    .load-more-wrap {
+      padding: 1.15rem 0 0;
+      text-align: center;
+    }
+
+    .load-more-btn {
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      color: var(--accent);
+      background: transparent;
+      border: 1px solid rgba(30, 75, 82, 0.34);
+      padding: 0.55rem 1.15rem;
+      cursor: pointer;
+      transition: color 0.12s ease, border-color 0.12s ease, background 0.12s ease;
+    }
+
+    .load-more-btn:hover {
+      color: var(--ink);
+      border-color: var(--accent);
+      background: rgba(30, 75, 82, 0.05);
+    }
+
+    .load-more-btn:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
     /* Footer */
     footer {
       display: flex;
@@ -749,12 +776,28 @@
       const searchEl = document.getElementById('search');
       const filterBtns = Array.from(document.querySelectorAll('.filter-btn'));
 
+      const DAY_MS = 24 * 60 * 60 * 1000;
       let allReleases = [];
       let activeFilter = 'all';
       let searchQuery = '';
       let archiveItems = [];
       let emptyFilterMsg = null;
+      let loadMoreWrap = null;
+      let loadMoreBtn = null;
+      let archiveCutoff = null;
       let latestMeta = null;
+
+      function startOfLocalDay(ts) {
+        const d = new Date(ts);
+        d.setHours(0, 0, 0, 0);
+        return d.getTime();
+      }
+
+      function getRelTime(rel) {
+        const raw = rel.published_at || rel.created_at;
+        const ts = Date.parse(raw);
+        return Number.isFinite(ts) ? ts : 0;
+      }
 
       function esc(s) {
         return String(s || '')
@@ -889,6 +932,7 @@
       function makeMeta(rel) {
         return {
           mode: getMode(rel),
+          ts: getRelTime(rel),
           hay: `${rel.name || ''} ${rel.tag_name || ''} ${rel.body || ''}`.toLowerCase(),
         };
       }
@@ -900,6 +944,9 @@
           latestMeta = null;
           archiveItems = [];
           emptyFilterMsg = null;
+          loadMoreWrap = null;
+          loadMoreBtn = null;
+          archiveCutoff = null;
           archiveHeading.textContent = 'Jaksot';
           listEl.innerHTML = '<p class="state-msg">Ei vielä julkaistuja jaksoja.</p>';
           return;
@@ -912,6 +959,7 @@
         const container = document.createElement('div');
         container.className = 'episode-list';
         archiveItems = [];
+        archiveCutoff = null;
 
         if (rest.length) {
           const temp = document.createElement('div');
@@ -931,9 +979,29 @@
           ? 'Ei osumia valitulla rajauksella.'
           : 'Ei vielä aiempia jaksoja.';
 
+        loadMoreWrap = document.createElement('div');
+        loadMoreWrap.className = 'load-more-wrap';
+        loadMoreWrap.hidden = true;
+        loadMoreBtn = document.createElement('button');
+        loadMoreBtn.type = 'button';
+        loadMoreBtn.className = 'load-more-btn';
+        loadMoreBtn.addEventListener('click', () => {
+          const q = searchQuery.trim().toLowerCase();
+          const matched = archiveItems.filter(item => matchesFilter(item.meta, activeFilter, q));
+          const nextHidden = matched.find(item => archiveCutoff !== null && item.meta.ts < archiveCutoff);
+          if (nextHidden) {
+            archiveCutoff = startOfLocalDay(nextHidden.meta.ts) - 6 * DAY_MS;
+          } else {
+            archiveCutoff = -Infinity;
+          }
+          applyFilters();
+        });
+        loadMoreWrap.appendChild(loadMoreBtn);
+
         listEl.innerHTML = '';
         listEl.appendChild(container);
         listEl.appendChild(emptyFilterMsg);
+        listEl.appendChild(loadMoreWrap);
         wireSinglePlay();
         applyFilters();
       }
@@ -942,31 +1010,54 @@
         if (!allReleases.length) return;
         const q = searchQuery.trim().toLowerCase();
         const isFiltered = activeFilter !== 'all' || q.length > 0;
+        const paginate = q.length === 0;
 
         const latestVisible = latestMeta ? matchesFilter(latestMeta, activeFilter, q) : false;
         latestSection.hidden = !latestVisible;
 
-        let visibleArchive = 0;
-        for (const item of archiveItems) {
-          const show = matchesFilter(item.meta, activeFilter, q);
-          item.el.hidden = !show;
-          if (show) visibleArchive++;
+        const matchedArchive = archiveItems.filter(item => matchesFilter(item.meta, activeFilter, q));
+
+        if (paginate && matchedArchive.length > 0 && archiveCutoff === null) {
+          archiveCutoff = startOfLocalDay(matchedArchive[0].meta.ts) - 6 * DAY_MS;
         }
 
-        const totalVisible = (latestVisible ? 1 : 0) + visibleArchive;
+        let visibleArchive = 0;
+        let hiddenArchive = 0;
+        for (const item of archiveItems) {
+          const matches = matchesFilter(item.meta, activeFilter, q);
+          if (!matches) {
+            item.el.hidden = true;
+            continue;
+          }
+          const withinWeek = !paginate || archiveCutoff === null || item.meta.ts >= archiveCutoff;
+          item.el.hidden = !withinWeek;
+          if (withinWeek) visibleArchive++;
+          else hiddenArchive++;
+        }
+
+        const totalMatched = (latestVisible ? 1 : 0) + matchedArchive.length;
         statusCount.textContent = isFiltered
-          ? `${totalVisible} / ${allReleases.length} jaksoa`
+          ? `${totalMatched} / ${allReleases.length} jaksoa`
           : `${allReleases.length} jaksoa`;
 
         archiveHeading.textContent = isFiltered
-          ? `Aiemmat jaksot (${visibleArchive})`
+          ? `Aiemmat jaksot (${matchedArchive.length})`
           : (archiveItems.length ? 'Aiemmat jaksot' : 'Arkisto');
 
+        if (loadMoreWrap && loadMoreBtn) {
+          if (paginate && hiddenArchive > 0) {
+            loadMoreBtn.textContent = `Näytä viikko lisää (${hiddenArchive} vanhempaa)`;
+            loadMoreWrap.hidden = false;
+          } else {
+            loadMoreWrap.hidden = true;
+          }
+        }
+
         if (emptyFilterMsg) {
-          if (visibleArchive === 0 && !latestVisible) {
+          if (matchedArchive.length === 0 && !latestVisible) {
             emptyFilterMsg.textContent = 'Ei osumia valitulla rajauksella.';
             emptyFilterMsg.hidden = false;
-          } else if (visibleArchive === 0 && isFiltered) {
+          } else if (matchedArchive.length === 0 && isFiltered) {
             emptyFilterMsg.textContent = 'Ei muita osumia aiemmissa jaksoissa.';
             emptyFilterMsg.hidden = false;
           } else if (archiveItems.length === 0) {
@@ -981,6 +1072,7 @@
       filterBtns.forEach(btn => {
         btn.addEventListener('click', () => {
           activeFilter = btn.dataset.filter || 'all';
+          archiveCutoff = null;
           filterBtns.forEach(b => {
             const isActive = b === btn;
             b.classList.toggle('active', isActive);
