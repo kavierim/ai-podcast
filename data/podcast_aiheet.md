@@ -593,3 +593,11 @@ Jokainen jakso lisää tänne päivämäärän ja yhden rivin per juttu. Ennen a
 - CoinPoker hylkäsi pelaajan käteispelien MM-kisoista Anthropicin Claudella rakennetun ”super-HUD”-apuohjelman vuoksi ja palautti 250 000 dollaria (NettiPokeri.com)
 - Tesla FSD v15.2 -päivitys alle 1 %:lle Pohjois-Amerikan autoista: Grok-ääniohjaus avustetun ajamisen käynnistämiseen, reittiin ja nopeusprofiileihin (Interesting Engineering)
 - Saksalaiset ääninäyttelijät (mm. Patrick Winczewski, Matti Klemm) kiistelevät Netflixin kanssa vanhojen äänitteiden käytöstä tekoälykoulutukseen, oikeuskäsittely ensi kuussa (Emergent / BBC)
+## 2026-12-28 (iltapäivä)
+- Babylonialaisten tähtipäiväkirjojen lukeminen kielimalleilla ja muinaisen yötaivaan laskuilla, Aaron Schein / Chris Wolfram / John Steele (Chicagon ja Brownin yliopistot), University of Chicago News
+- Agentic Robotic Ultrasound: koodausagentti ohjaa ultraäänirobottia luonnollisella kielellä (12/15 ajoa onnistui), Joonho Seo ym. (KIMM), arXiv
+- MoRA-World: fotorealistinen hybridisimulaattori robottikoulutukseen (18 % -> 66 % onnistuminen), Ye Fang ym., arXiv
+- Elliptic++-Bitcoin-rikollisuustestin aikavirheiden korjaus (F1 0,846 -> 0,291, 22,8 % tunnistus), Junlin Liang ym. (Amsterdamin yliopisto), Superpower Daily
+- WholeChip: avoin Swift Metal 4.1 FP8 -koulutustyökalu Apple M6 -koneelle, Barnaby Carter-Scofield ja Jo Fletcher (Ravenscar AI), GitHub
+- Autonominen puhallusrobotti ilman CAD-malleja telakalla (HII / Ingalls Shipbuilding ja GrayMatter Robotics), StockTitan / GlobeNewswire
+- Posyfeed: kielimallilla suodatettu rauhallisempi tiede- ja tekijäsyöte Android-TV-boksissa, goodburb (TalalMash), Hacker News Show HN
