@@ -601,3 +601,12 @@ Jokainen jakso lisää tänne päivämäärän ja yhden rivin per juttu. Ennen a
 - WholeChip: avoin Swift Metal 4.1 FP8 -koulutustyökalu Apple M6 -koneelle, Barnaby Carter-Scofield ja Jo Fletcher (Ravenscar AI), GitHub
 - Autonominen puhallusrobotti ilman CAD-malleja telakalla (HII / Ingalls Shipbuilding ja GrayMatter Robotics), StockTitan / GlobeNewswire
 - Posyfeed: kielimallilla suodatettu rauhallisempi tiede- ja tekijäsyöte Android-TV-boksissa, goodburb (TalalMash), Hacker News Show HN
+## 2026-12-29
+- Kiinan ensimmäinen laaja tekoälylaki ensimmäiseen käsittelyyn: 6 lukua, 81 pykälää, kerroksittainen valvonta ja oikeudellinen vastuu turvavelvoitteista (Global Times)
+- Anthropic poisti Claude Desktopista salaisen Umber Finch -moduulin: 153 järjestelmäkyselyä, 136 kentän raportti, yhtiön mukaan koe tilien edelleenmyyjiä vastaan (BleepingComputer)
+- Seitsemän OpenAI:n ja Anthropicin tutkijan valaehtoiset lausumat osavaltioiden oikeusjutussa: turvallisuusleikkauksia, neljä lausumaa nimeää Mia Glaesen (PYMNTS / Reuters)
+- Satya Nadellan essee Kultainen aika eläville: epäilyksiä tekoälyn hyödystä, vaatimus agenttien identiteetistä ja hätäjarruista (TNW)
+- Mistral AI:n Vibe-hiekkalaatikoiden tietomurto: marraskuun alun ympäristöt, tunnukset mitätöitiin, toinen tapaus tänä vuonna (BleepingComputer)
+- Singapore syytti Megaspeed Internationalia 576 Nvidia-palvelimen (161,84 milj. $) epäillystä rahanpesusta (CNBC)
+- WSJ: Pohjois-Korean FaceStealer-hakkerit käyttivät Geminiä, ChatGPT:tä, Claudea ja Grokia yli 400 milj. $ kryptovarkauksissa, uhreja yli 1 400 (TNW / WSJ)
+- Nvidian tutkija George Grigorev: 2 biljoonan parametrin (100 mrd aktiivista) lippulaiva-Nemotron työn alla, julkaisu ensi vuonna (Wccftech)
