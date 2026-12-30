@@ -628,3 +628,11 @@ Jokainen jakso lisää tänne päivämäärän ja yhden rivin per juttu. Ennen a
 - Waymo: PennDOT hyväksyi ensimmäisen kuljettajattoman ajamisen luvan (Act 130), 75 autoa, Allegheny/Delaware/Montgomery/Philadelphia, ei moottoriteille, PennDOT
 - Sand AI MAGI-2: 482 mrd parametrin (27 mrd aktiivista) audio-videomalli, 965 Gt, 8 grafiikkapiiriä, ei-kaupallinen lisenssi, Hugging Face
 - James Reed (Reed): tekoäly syö brittien aloitustason työpaikkoja, vastavalmistuneiden ilmoitukset 180 000 -> 40 000, Adzuna 7 826 (-43 %), Institute of Student Employers +4 %, TNW
+## 2026-12-30 (iltapäivä)
+- Kanti AI Kanti Tiny: 254 kt avoin Apache-2.0-lisensoitu C99-puhesynteesimalli mikrokontrollereille ja selaimeen ilman verkkoa (MLQ.ai)
+- colombo-77 Trapman: MIT-lisensoitu loputon hunajapurkkilabyrintti (48 384 valepalvelinta) ARTEXin kaltaisille tekoälyhyökkäysagenteille (GitHub)
+- Benjamin Babeshkin (SkyPanther): keskikerrosten siirto 30B Muse Glimmeristä 0,6B Qwen3-malliin Platonin avain -menetelmästä inspiroituneena yhdellä Mac Studiolla (Hugging Face)
+- Eric Bezzam / Hugging Face: vuoden 2026 avoimen äänitekoälyn 42 julkaisua, 70 633 äänimallia, full-duplex ja monikielisyys (Hugging Face)
+- Korean yliopisto (Hwamin Lee): RCSCL-tekoälymalli yhdistää T1- ja rs-fMRI-aivokuvat masennuksen luokittelussa (944 osallistujaa), Medical Image Analysis (EurekAlert!)
+- Guangdongin maataloustieteiden akatemia (Yi-Bo Chen): riisinjalostajien hiljainen kenttätieto vs. ChatGPT, DeepSeek ja SeedLLM-Rice, Seed Biology (EurekAlert!)
+- Kiinan tiedeakatemia (Changde Du, Yizhuo Lu): yli 12 milj. kolmikkovertailua tunnekartoista, Nature Machine Intelligence (HyperAI)
