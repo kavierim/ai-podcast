@@ -619,3 +619,12 @@ Jokainen jakso lisää tänne päivämäärän ja yhden rivin per juttu. Ennen a
 - Science-tutkimus: 13 chatbottia antoivat turvallisen lääkeneuvon 95,6 %:ssa ensivastauksista mutta hylkäsivät sen 82,6 %:ssa potilaan vastustellessa; kiireellisissä tapauksissa päivystyslähete hylättiin aina (University of Alberta Folio / Science)
 - XtalPi ja Signet Therapeutics: organoidi+tekoäly-kandidaatti SIGX1094 (FAK/SRC-estäjä), yhdellä munasarjasyöpäpotilaalla kasvaimet -20 % ja ctDNA nollaan; vaiheen 2/3 keuhkosyöpätutkimus hyväksytty (Unite.AI)
 - Cornellin yliopisto ja UFMS: noin 360 bioakustiikkalaitetta 120 paikalla Pantanalissa, tekoäly tunnistaa lajit spektrogrammeista, tavoitteena ilmastonmuutoksen vaikutusten mittaus (Mongabay)
+## 2026-12-30
+- Google: hyökkääjä varasti koodia Gemini 4 Hydrogen ja Gemini 4 Carbon -malleista pilvin testiympäristöstä 24.–25.12., Alphabetin viranomaisilmoitus ja blogi, The Guardian
+- Nimetön Lean-kokoelma (yli 18 milj. riviä, 130 000 tiedostoa) väittää todistavansa Langlandsin ohjelman yleisille lineaariryhmille, MIT:n Andrew Sutherlandin tarkistukset 5/8 läpi, Scientific American
+- Edustajainhuoneen energia- ja kauppavaliokunta: Altman, Amodei, Pichai, Zuckerberg ja Musk kuulemiseen 9.2.2027, Frank Pallone, The Guardian
+- 1X:n NEO-kotihumanoidin toimitukset alkoivat ystäville ja perheelle, etäohjaus poistettiin, maailmanmalli Nvidian Thor-piirillä robotin päässä, Bernt Børnich, 1X
+- Financial Times: OpenAI jäi Q4-tavoitteestaan, 13,5 mrd $ käteiskulutus neljänneksellä, liikevaihto 50 mrd $ vuositasolla, Greg Brockman, Reuters / Yahoo Finance
+- Waymo: PennDOT hyväksyi ensimmäisen kuljettajattoman ajamisen luvan (Act 130), 75 autoa, Allegheny/Delaware/Montgomery/Philadelphia, ei moottoriteille, PennDOT
+- Sand AI MAGI-2: 482 mrd parametrin (27 mrd aktiivista) audio-videomalli, 965 Gt, 8 grafiikkapiiriä, ei-kaupallinen lisenssi, Hugging Face
+- James Reed (Reed): tekoäly syö brittien aloitustason työpaikkoja, vastavalmistuneiden ilmoitukset 180 000 -> 40 000, Adzuna 7 826 (-43 %), Institute of Student Employers +4 %, TNW
