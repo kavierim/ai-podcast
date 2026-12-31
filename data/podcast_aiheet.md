@@ -646,3 +646,12 @@ Jokainen jakso lisää tänne päivämäärän ja yhden rivin per juttu. Ennen a
 - Sony: PlayStation-tietosuojasopimus sallii tekoälykoulutuksen pelaajien tiedoilla ilman erillistä kieltäytymistä, Eurogamer
 - Kalifornia AB 1609: oikeus ihmisasiakaspalveluun 1.1.2027 alkaen, ihmiselle 15 minuutissa, Ars Technica
 - Marlin-4B (Simeron Technologies): 2,6 GB avoin malli, 66 % kuuden kokeen keskiarvo, 114,9 tokenia/s, Apache-2.0, GitHub
+## 2026-12-31 (iltapäivä)
+- picgrep (sunmodza): Rust-kuvahaku komentoriville, kohteet/sommittelu/teksti/CLIP, MCP-liitäntä agenteille, paikallinen ja offline (GitHub)
+- Oak Ridgen laboratorio (Forrest Hoffman): koneoppiminen ennustaa arktisten jokien jäänlähdön 7–8 päivän tarkkuudella, ensimmäisen lumen ajankohta tärkein, lumi eristää jään ohuemmaksi ja nopeuttaa ikiroudan sulamista (The Weather Network / Oakridger)
+- warp-stt (Chuanqi Sun): 9 kt webassembly-ajuri + Cactus Computen 16,9 Mt Whistle-malli, 7 kieltä, 180x reaaliaika, selaimessa offline (GitHub)
+- Xiaomi-Robotics-2: yksi malli yli 200 tehtävään, kaksi humanoidia taittoi 3 294 laatikkoa 20 tunnissa autotehtaalla, 69,2 % RoboCasa365, avoimuus luvassa (Xiaomi Robotics)
+- Oxford Drug Design / Basilea: tekoälyllä kehitetty laajakirjoinen gramnegatiivinen antibioottiohjelma lisenssiin, jopa 115 M$ virstanpylväsmaksuja + CARB-X 1,5 M$ (Drug Target Review)
+- AmaFloat (AmaLS367): häviötön BF16-pakkaus ja rust-pohjainen päättelyajo (CUDA/Vulkan/Metal), ~33 % vähemmän VRAM, Qwen4-35B-A3B 4 Gt:n GPU:lla (GitHub)
+- CoEVFold (Warwick, Chris Graham): ilmainen selaintyökalu evoluutiokorrelaatioilla AlphaFold-ennusteiden tueksi, B. subtilis -kanavan 30 yksikön rengas, PLOS Computational Biology (University of Warwick)
+- Beating Neural Nets with Code (Jiayi Weng): 6.3 Astra kirjoitti 237 rivin Python-tunnistimen (Fisher-vektorit + regressio), ImageNet 66,0 %, ilman neuroverkkoa (blogi)
