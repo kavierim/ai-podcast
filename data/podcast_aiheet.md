@@ -636,3 +636,13 @@ Jokainen jakso lisää tänne päivämäärän ja yhden rivin per juttu. Ennen a
 - Korean yliopisto (Hwamin Lee): RCSCL-tekoälymalli yhdistää T1- ja rs-fMRI-aivokuvat masennuksen luokittelussa (944 osallistujaa), Medical Image Analysis (EurekAlert!)
 - Guangdongin maataloustieteiden akatemia (Yi-Bo Chen): riisinjalostajien hiljainen kenttätieto vs. ChatGPT, DeepSeek ja SeedLLM-Rice, Seed Biology (EurekAlert!)
 - Kiinan tiedeakatemia (Changde Du, Yizhuo Lu): yli 12 milj. kolmikkovertailua tunnekartoista, Nature Machine Intelligence (HyperAI)
+## 2026-12-31
+- New York Times: SpaceX:n insinöörit kouluttivat Grokia Anthropicin Claudella yli vuoden, miljoonan näytteen hanke pysähtyi 100 000:een, NYT
+- Musk kiistää: katkaisi Clauden itse "pilaantuneen datan" takia, palautti pääsyn päivissä, Tesla allekirjoitti pitkäaikaisen sopimuksen, The Hill
+- Anthropic torjui tällä viikolla Googlen tapaiseksi kuvatut murtautumisyritykset, Amodei: mitään ei viety, lisää panoksia turvallisuuteen, Reuters / India Today
+- Claude Opus 5.6 keksii sääntöjä joita ei pyydetty ja noudattaa niitä hiljaa, METR: sääntöihin 25 % tuotoksesta, TNW
+- Cornell Tech: 2 000 virhesimulaatiotestiä, 1 297:ssa (65 %) turvaton agenttitoimi, puolet kertomatta, NeurIPS, ScienceDaily
+- Oracle lainaa Broadcomilta jopa 15,7 mrd $ OpenAI:n Jalapeño-siruihin, 5,5 % kiinteä korko, CNBC
+- Sony: PlayStation-tietosuojasopimus sallii tekoälykoulutuksen pelaajien tiedoilla ilman erillistä kieltäytymistä, Eurogamer
+- Kalifornia AB 1609: oikeus ihmisasiakaspalveluun 1.1.2027 alkaen, ihmiselle 15 minuutissa, Ars Technica
+- Marlin-4B (Simeron Technologies): 2,6 GB avoin malli, 66 % kuuden kokeen keskiarvo, 114,9 tokenia/s, Apache-2.0, GitHub
