@@ -664,3 +664,12 @@ Jokainen jakso lisää tänne päivämäärän ja yhden rivin per juttu. Ennen a
 - Epoch AI: Nvidia 63 % ja Google TPU 25 % tekoälysirujen laskentateho-osuudesta Q2/2026 (H100e), MLQ.ai
 - Ethereum-tutkija Justin Drake varoitti 500 milj. $ riskistä BN254-kryptosuoja-altaissa (Tornado Cash, RAILGUN, Privacy Pools), MLQ.ai – päivitys 28.12. salausuutiseen
 - Tesla Optimus Gen 3 -humanoidin itsenäinen jalkapallo- ja hyllytysdemo ilman etäohjausta, Unite.AI
+## 2027-01-01 (iltapäivä)
+- Fuusioreaktorien suprajohtavien magneettien vikojen suunnittelu vahvistusoppimisella (15x virtatiheys, 60 % maksimista), Mouyang Cheng, Qiwei Wan ja Mingda Li (MIT), Newton / MIT News
+- eSPIRIT-tekoälyagentit jakavat kvanttilaboratorion hiljaista tietoa (-29 % virhe, 8QAM yli standardikvanttirajan), Kailu Zhou ja Zheshen Zhang (Michiganin yliopisto), arXiv / Quantum Zeitgeist
+- Koneoppiminen paljasti 25 vuoden satelliittidatasta tropiikin pilvien vuorokausirytmin muutoksen (+0,11 W/m² per aste), Jakob Deutloff ja Stefan Bühler (Hampurin ja Göteborgin yliopistot), Nature Geoscience / SciTechDaily
+- Tekoälyavusteinen kapseliendoskopia löysi 163 vs. 66 kohoumalöydöstä 567 videossa (herkkyys 44 % -> 93 %), Mascarenhas ym., ACG 2026 / Gastroenterology & Endoscopy News
+- NeuTTS Mini 1: noin 80 Mt paikallinen 9 kielen puhesynteesimalli ilman näytönohjainta, Neuphonic, Hugging Face / MLQ.ai
+- Vanhoista MacBookeista kotikonehuone 15–40 samanaikaisen koodausagentin testiajoille, Bas Nijholt (MindRoom), nijho.lt / MLQ.ai
+- NeuralScreen v3.0.3: epävirallinen yhteisötyökalu DLSS 5 -neurorenderöinnin ajamiseen koko Windows-työpöydällä, perseval-BLR, GitHub / MLQ.ai
+- Raxis: PyTorchin ytimen luettava uudelleenrakennus oppimisprojektina tekoälyn avustamana, pgmesa, Show HN / Hacker News
