@@ -655,3 +655,12 @@ Jokainen jakso lisää tänne päivämäärän ja yhden rivin per juttu. Ennen a
 - AmaFloat (AmaLS367): häviötön BF16-pakkaus ja rust-pohjainen päättelyajo (CUDA/Vulkan/Metal), ~33 % vähemmän VRAM, Qwen4-35B-A3B 4 Gt:n GPU:lla (GitHub)
 - CoEVFold (Warwick, Chris Graham): ilmainen selaintyökalu evoluutiokorrelaatioilla AlphaFold-ennusteiden tueksi, B. subtilis -kanavan 30 yksikön rengas, PLOS Computational Biology (University of Warwick)
 - Beating Neural Nets with Code (Jiayi Weng): 6.3 Astra kirjoitti 237 rivin Python-tunnistimen (Fisher-vektorit + regressio), ImageNet 66,0 %, ilman neuroverkkoa (blogi)
+## 2027-01-01
+- Matemaatikot James Maynard ja Steven Johnson kommentoivat tekoälyn "tensorigeometriaa" ja uusien ideoiden syntyä, OpenAI/Anthropic/Stanford, TechCrunch – päivitys 13.12. OpenAI:n matematiikkajuttuun
+- 44 uutta osavaltion tekoälylakia voimaan 1.1.2027 Yhdysvalloissa (CA 24, NY RAISE Act, CO SB 26-189), AI Laws by State
+- Virginian kuvernööri Abigail Spanberger julisti kyberhätätilan ja aktivoi kansalliskaartin (5. osavaltio joulukuussa), Office of the Governor of Virginia / CBS News – päivitys 10.12. ja 12.12. osavaltiohyökkäysjuttuihin
+- Microsoft MAI Cyber 2 Flash puolustajille (85,14 % vs. GPT-6 Cyber 90,70 % ~11 % hinnalla) ja hyökkäysten kustannusepäsuhta, Microsoft Security Blog
+- SpaceX Super Intelligence Grok 5 beta: 1,8T silmukkamalli, 100T tokenia, 220 000 Nvidia GB300 -piiriä 11 päivässä, SpaceXSI
+- Epoch AI: Nvidia 63 % ja Google TPU 25 % tekoälysirujen laskentateho-osuudesta Q2/2026 (H100e), MLQ.ai
+- Ethereum-tutkija Justin Drake varoitti 500 milj. $ riskistä BN254-kryptosuoja-altaissa (Tornado Cash, RAILGUN, Privacy Pools), MLQ.ai – päivitys 28.12. salausuutiseen
+- Tesla Optimus Gen 3 -humanoidin itsenäinen jalkapallo- ja hyllytysdemo ilman etäohjausta, Unite.AI
