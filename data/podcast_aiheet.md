@@ -681,3 +681,12 @@ Jokainen jakso lisää tänne päivämäärän ja yhden rivin per juttu. Ennen a
 - Kiinan 81 pykälän tekoälylakiluonnos herättää toivoa USA–Kiina-turvallisuussopimuksesta, Dean Ball/Soares/Harris, The Guardian – päivitys 29.12. Kiinan tekoälylakijuttuun
 - New Yorkin RAISE Act -rekisteri julki: kaikki kuusi jättikehittäjää mukana ja yleisöportaali auki, Kathy Hochul, The Next Web – päivitys 1.1. osavaltioiden tekoälylakijuttuun
 - SPAC-listautumisten paluu robotiikassa: 6 yhtiötä 2026 (Agility, Einride, Quantum Space), PitchBook, TechCrunch
+## 2027-01-02 (iltapäivä)
+- CaRi-Heart-tekoälytyökalu suositettiin käyttöön Britannian NHS:ään piilevän sydänkohtausriskin tunnistamiseen CCTA-kuvista (malli: 7 740 kuolemaa ja 5 760 kohtausta vähemmän), Oxfordin yliopisto / Caristo Diagnostics / NICE, Hyperight
+- Multimodaalinen syväoppimismalli ennusti Alzheimerin kehittymisen lievästä kognitiivisesta heikentymisestä 4 vuodessa 84,6 % tarkkuudella (ADNI 3-luokka 96,8 %), Akhtar ym., Frontiers in Aging Neuroscience / Bioengineer.org
+- Ajax-9B ja Odysseus: kotikoneella jatkokoulutettu Qwen3.5-9B-pohjainen avoin malli ja sovellus (pienin 5,8 Gt, GAIA 54,7 %), PewDiePie, Tom's Hardware
+- Pirate Context Protocol (PCP) ja Freebotter 0.8.4 beta: avoin MIT-lisensoitu protokolla tekoälyagenttien liittämiseen sovelluksiin HTTPS-linkeillä, ~2 000 tähteä, Thom Heinrich, GitHub
+- Checkvalve: avoin Rust-pohjainen paikallinen tietoturvavälityspalvelin, kulukatto ja MCP-hiekkalaatikko koodausagenteille, Gautam Kumar Sharma, GitHub
+- octonary-cubic: Lean 4 -todistus Hooleyn Hasse-periaatteelle kahdeksan muuttujan kuutiomuodoille julkisilla tekoälyagenteilla, rubberduckmaths, GitHub / Show HN
+- Nepalissa testatut tekoälyratkaisut villieläinkonflikteihin (Bardiyan tiikerivaroitukset ja makakien tunnistus 88 %) kamppailivat skaalautumisen kanssa, Abhaya Raj Joshi / Mongabay
+- Stark Suomen kysely (N=1 238): 24 % rakennus- ja remontointialan ammattilaisista havainnut tekoälyn käytön asiakkaiden suunnitelmissa ja tarjouspyynnöissä, Y-lehti
