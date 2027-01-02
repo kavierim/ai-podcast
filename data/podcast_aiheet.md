@@ -673,3 +673,11 @@ Jokainen jakso lisää tänne päivämäärän ja yhden rivin per juttu. Ennen a
 - Vanhoista MacBookeista kotikonehuone 15–40 samanaikaisen koodausagentin testiajoille, Bas Nijholt (MindRoom), nijho.lt / MLQ.ai
 - NeuralScreen v3.0.3: epävirallinen yhteisötyökalu DLSS 5 -neurorenderöinnin ajamiseen koko Windows-työpöydällä, perseval-BLR, GitHub / MLQ.ai
 - Raxis: PyTorchin ytimen luettava uudelleenrakennus oppimisprojektina tekoälyn avustamana, pgmesa, Show HN / Hacker News
+## 2027-01-02
+- River AI River-1-Base: 4 ihmistä, ~60 päivää ja 7,5 milj. $ laskentakuluja 2,66T/53B avoimeen perusmalliin, Igor Babuschkin, The Next Web
+- Plaud-tietomurto: tunkeutuja pääsi asiakkaiden äänitteisiin, litterointeihin ja tekoälytiivistelmiin (yli 3 milj. käyttäjää), The Next Web
+- HaloPSA ja CISA: 3 päivän paikkausmääräaika, Numa-tekoälyagentit testasivat järjestelmää jo 3.12., The Next Web / Lupovis
+- Alpha School Lontooseen 2027: opettajien korvaaminen tekoälysovelluksilla ja motivaatio-ohjaajilla, NYT-selvitys ja brittiliittojen kritiikki, The Guardian
+- Kiinan 81 pykälän tekoälylakiluonnos herättää toivoa USA–Kiina-turvallisuussopimuksesta, Dean Ball/Soares/Harris, The Guardian – päivitys 29.12. Kiinan tekoälylakijuttuun
+- New Yorkin RAISE Act -rekisteri julki: kaikki kuusi jättikehittäjää mukana ja yleisöportaali auki, Kathy Hochul, The Next Web – päivitys 1.1. osavaltioiden tekoälylakijuttuun
+- SPAC-listautumisten paluu robotiikassa: 6 yhtiötä 2026 (Agility, Einride, Quantum Space), PitchBook, TechCrunch
